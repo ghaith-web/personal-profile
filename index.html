@@ -3481,10 +3481,20 @@ void main() {
                   </div>
                   <span
                     class="hidden sm:inline font-code-sm text-code-sm text-outline"
-                    >PROTO://SMTP_WRAPPER</span
+                    >HTTPS://FORMSUBMIT</span
                   >
                 </div>
-                <form class="space-y-4" id="portfolio-contact-form">
+                <form
+                  action="https://formsubmit.co/ghaithbenali@proton.me"
+                  class="space-y-4"
+                  id="portfolio-contact-form"
+                  method="POST"
+                >
+                  <input
+                    name="_subject"
+                    type="hidden"
+                    value="Portfolio inquiry"
+                  />
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Name Input -->
                     <div class="flex flex-col gap-1.5">
@@ -3497,6 +3507,7 @@ void main() {
                       <input
                         class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
                         id="contact-name"
+                        name="name"
                         placeholder="e.g. Alex Vance"
                         required=""
                         type="text"
@@ -3513,6 +3524,7 @@ void main() {
                       <input
                         class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
                         id="contact-email"
+                        name="email"
                         placeholder="e.g. alex@enterprise.com"
                         required=""
                         type="email"
@@ -3530,6 +3542,7 @@ void main() {
                     <input
                       class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
                       id="contact-subject"
+                      name="subject"
                       placeholder="Architectural Consultation / Backend Engineering Role"
                       required=""
                       type="text"
@@ -3546,6 +3559,7 @@ void main() {
                     <textarea
                       class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary resize-y shadow-inner"
                       id="contact-message"
+                      name="message"
                       placeholder="Provide a brief summary of the technical specifications, requirements, or role overview..."
                       required=""
                       rows="5"
@@ -3566,21 +3580,19 @@ void main() {
                       >
                     </button>
                     <span class="font-code-sm text-code-sm text-outline">
-                      Encrypted • Direct dispatch
+                      HTTPS • FormSubmit email relay
                     </span>
                   </div>
-                  <!-- Simulated Form Feedback Banner (Hidden by default) -->
                   <div
+                    aria-live="polite"
                     class="hidden p-3.5 rounded bg-surface-container-high text-secondary font-body-sm text-body-sm flex items-center gap-2 mt-4"
                     id="form-feedback"
+                    role="status"
                   >
                     <span class="material-symbols-outlined text-[18px]"
                       >check_circle</span
                     >
-                    <span
-                      >Message prepared! Initializing direct email client
-                      link...</span
-                    >
+                    <span id="form-feedback-message"></span>
                   </div>
                 </form>
               </div>
@@ -3643,41 +3655,106 @@ void main() {
               });
             }
 
-            // 3. Interactive Contact Form Dispatch Simulation
+            // 3. Contact form submission
             const contactForm = document.getElementById(
               "portfolio-contact-form",
             );
             const feedbackBanner = document.getElementById("form-feedback");
+            const feedbackMessage = document.getElementById(
+              "form-feedback-message",
+            );
             const submitBtn = document.getElementById("form-submit-btn");
+            const submitLabel = submitBtn?.querySelector("span");
+            const feedbackIcon = feedbackBanner?.querySelector(
+              ".material-symbols-outlined",
+            );
 
-            if (contactForm && feedbackBanner && submitBtn) {
-              contactForm.addEventListener("submit", (e) => {
+            if (
+              contactForm &&
+              feedbackBanner &&
+              feedbackMessage &&
+              submitBtn &&
+              submitLabel &&
+              feedbackIcon
+            ) {
+              const setFeedback = (state, message) => {
+                feedbackBanner.classList.remove(
+                  "hidden",
+                  "text-secondary",
+                  "text-error",
+                );
+                feedbackBanner.classList.add(
+                  state === "error" ? "text-error" : "text-secondary",
+                );
+                feedbackBanner.setAttribute(
+                  "role",
+                  state === "error" ? "alert" : "status",
+                );
+                feedbackIcon.textContent =
+                  state === "error"
+                    ? "error"
+                    : state === "pending"
+                      ? "hourglass_top"
+                      : "check_circle";
+                feedbackMessage.textContent = message;
+              };
+
+              contactForm.addEventListener("submit", async (e) => {
                 e.preventDefault();
-                const name = document.getElementById("contact-name").value;
-                const email = document.getElementById("contact-email").value;
-                const subject =
-                  document.getElementById("contact-subject").value;
-                const message =
-                  document.getElementById("contact-message").value;
+                const formData = new FormData(contactForm);
+                const name = String(formData.get("name") || "").trim();
+                const email = String(formData.get("email") || "").trim();
+                const subject = String(formData.get("subject") || "").trim();
+                formData.set(
+                  "_subject",
+                  `[Portfolio Inquiry] ${subject} - from ${name}`,
+                );
+                formData.set("_replyto", email);
 
                 submitBtn.disabled = true;
                 submitBtn.classList.add("opacity-70");
-                feedbackBanner.classList.remove("hidden");
+                submitLabel.textContent = "Sending...";
+                setFeedback("pending", "Sending your message...");
 
-                // Smoothly generate direct mailto fallback link for verified user transmission
-                setTimeout(() => {
-                  const encodedSubject = encodeURIComponent(
-                    `[Portfolio Inquiry] ${subject} - from ${name}`,
+                try {
+                  const response = await fetch(
+                    "https://formsubmit.co/ajax/ghaithbenali@proton.me",
+                    {
+                      method: "POST",
+                      headers: { Accept: "application/json" },
+                      body: formData,
+                    },
                   );
-                  const encodedBody = encodeURIComponent(
-                    `Sender: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-                  );
-                  window.location.href = `mailto:ghaithbenali@proton.me?subject=${encodedSubject}&body=${encodedBody}`;
+                  const result = await response.json();
+                  if (
+                    !response.ok ||
+                    String(result.success).toLowerCase() !== "true"
+                  ) {
+                    throw new Error(
+                      typeof result.message === "string"
+                        ? result.message
+                        : "The email service rejected the submission.",
+                    );
+                  }
 
+                  setFeedback(
+                    "success",
+                    typeof result.message === "string"
+                      ? result.message
+                      : "Your message was submitted successfully.",
+                  );
+                  contactForm.reset();
+                } catch (error) {
+                  console.error("Contact form submission failed:", error);
+                  setFeedback(
+                    "error",
+                    "We couldn't send your message. Please try again or email ghaithbenali@proton.me directly.",
+                  );
+                } finally {
                   submitBtn.disabled = false;
                   submitBtn.classList.remove("opacity-70");
-                  contactForm.reset();
-                }, 900);
+                  submitLabel.textContent = "Send Message";
+                }
               });
             }
           })();
