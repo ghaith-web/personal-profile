@@ -202,6 +202,10 @@
           padding-top: 4rem !important;
           padding-bottom: 4rem !important;
         }
+        section > div[class*="px-6"] {
+          padding-left: 0;
+          padding-right: 0;
+        }
         h1 {
           font-size: 36px !important;
           line-height: 44px !important;
@@ -225,6 +229,47 @@
         [class*="h-[850px]"] {
           height: 620px;
         }
+        .hero-topology__header,
+        .architecture-workflow__heading {
+          flex-wrap: wrap;
+        }
+        .hero-visual .hero-topology {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          height: auto !important;
+          gap: 0.5rem;
+        }
+        .hero-visual .hero-topology > svg,
+        .hero-visual .hero-topology .hero-topology__core {
+          display: none;
+        }
+        .hero-topology .hero-topology__node {
+          position: static;
+          inset: auto;
+          transform: none;
+          scale: 1;
+          align-items: stretch;
+          min-width: 0;
+        }
+        .hero-topology .hero-topology__node > div {
+          width: 100%;
+          min-height: 3.5rem;
+          height: 100%;
+          justify-content: center;
+          padding: 0.5rem;
+        }
+        .hero-visual .hero-topology__stats {
+          grid-template-columns: 1fr;
+        }
+        .architecture-workflow__meta {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 0.25rem 1rem;
+        }
+        footer > div {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
       }
 
       @media (max-width: 420px) {
@@ -239,6 +284,12 @@
         h1 {
           font-size: 32px !important;
           line-height: 40px !important;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .hero-visual .hero-topology {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -909,7 +960,9 @@ void main() {
                 class="w-full lg:scale-[0.97] rounded-xl bg-surface-container-low p-6 lg:p-8 relative shadow-2xl overflow-hidden backdrop-blur-xl"
               >
                 <!-- Node Topology Header & Telemetry Status -->
-                <div class="flex items-center justify-between pb-6 mb-6">
+                <div
+                  class="hero-topology__header flex items-center justify-between pb-6 mb-6"
+                >
                   <div class="flex items-center gap-3">
                     <div
                       class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-secondary font-label-md text-label-md font-bold shadow-sm"
@@ -937,7 +990,7 @@ void main() {
                 </div>
                 <!-- Abstract Topology Graph Visualization (SVG) -->
                 <div
-                  class="relative w-full h-[320px] flex items-center justify-center"
+                  class="hero-topology relative w-full h-[320px] flex items-center justify-center"
                 >
                   <!-- Structural Connecting Lines -->
                   <svg
@@ -997,7 +1050,7 @@ void main() {
                   </svg>
                   <!-- Node 1: API Gateway (Top Center) -->
                   <div
-                    class="absolute top-2 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
+                    class="hero-topology__node absolute top-2 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
                   >
                     <div
                       class="px-3.5 py-2 rounded bg-surface-container-high shadow-lg flex items-center gap-2 group hover:bg-surface-bright transition-all"
@@ -1014,7 +1067,7 @@ void main() {
                   </div>
                   <!-- Node 2: Event Stream / Broker (Mid Left) -->
                   <div
-                    class="absolute top-[125px] left-2 z-20 flex flex-col items-start"
+                    class="hero-topology__node absolute top-[125px] left-2 z-20 flex flex-col items-start"
                   >
                     <div
                       class="px-3 py-2 rounded bg-surface-container shadow-md flex items-center gap-2 group"
@@ -1037,7 +1090,7 @@ void main() {
                   </div>
                   <!-- Node 3: MCP Agent Service (Mid Right) -->
                   <div
-                    class="absolute top-[125px] right-2 z-20 flex flex-col items-end"
+                    class="hero-topology__node absolute top-[125px] right-2 z-20 flex flex-col items-end"
                   >
                     <div
                       class="px-3 py-2 rounded bg-surface-container-high shadow-md flex items-center gap-2 group"
@@ -1060,7 +1113,7 @@ void main() {
                   </div>
                   <!-- Node 4: Elasticsearch Cluster (Bottom Left) -->
                   <div
-                    class="absolute bottom-6 left-2 z-20 flex flex-col items-start"
+                    class="hero-topology__node absolute bottom-6 left-2 z-20 flex flex-col items-start"
                   >
                     <div
                       class="px-3 py-2 rounded bg-surface-container shadow-md flex items-center gap-2"
@@ -1082,7 +1135,7 @@ void main() {
                   </div>
                   <!-- Node 5: Ollama Llama 3.1 (Bottom Right) -->
                   <div
-                    class="absolute bottom-6 right-2 z-20 flex flex-col items-end"
+                    class="hero-topology__node absolute bottom-6 right-2 z-20 flex flex-col items-end"
                   >
                     <div
                       class="px-3 py-2 rounded bg-surface-container shadow-md flex items-center gap-2"
@@ -1104,7 +1157,7 @@ void main() {
                   </div>
                   <!-- Central Node: Core Integration Hub -->
                   <div
-                    class="w-14 h-14 rounded-full bg-surface-container-highest shadow-[0_0_24px_rgba(125,211,252,0.3)] flex items-center justify-center relative z-10"
+                    class="hero-topology__core w-14 h-14 rounded-full bg-surface-container-highest shadow-[0_0_24px_rgba(125,211,252,0.3)] flex items-center justify-center relative z-10"
                   >
                     <span
                       class="material-symbols-outlined text-secondary text-[24px]"
@@ -1114,7 +1167,7 @@ void main() {
                 </div>
                 <!-- Engineering Characteristics -->
                 <div
-                  class="grid grid-cols-3 gap-2 pt-4 bg-surface-container-lowest/80 rounded p-3 shadow-inner"
+                  class="hero-topology__stats grid grid-cols-3 gap-2 pt-4 bg-surface-container-lowest/80 rounded p-3 shadow-inner"
                 >
                   <div class="flex flex-col items-center">
                     <span
@@ -1447,7 +1500,9 @@ void main() {
               <div
                 class="bg-surface-container-low rounded-xl p-8 shadow-md flex flex-col gap-6"
               >
-                <div class="flex items-center justify-between">
+                <div
+                  class="architecture-workflow__heading flex items-center justify-between"
+                >
                   <div class="flex items-center gap-2">
                     <span
                       class="material-symbols-outlined text-secondary text-[20px]"
@@ -1627,7 +1682,7 @@ void main() {
                     </text>
                   </svg>
                   <div
-                    class="w-full flex items-center justify-between text-outline font-code-sm text-code-sm pt-2"
+                    class="architecture-workflow__meta w-full flex items-center justify-between text-outline font-code-sm text-code-sm pt-2"
                   >
                     <span>INPUT: Webhook Payloads</span>
                     <span>GUARANTEE: At-Least-Once Delivery</span>
@@ -1638,7 +1693,9 @@ void main() {
               <div
                 class="bg-surface-container-low rounded-xl p-8 shadow-md flex flex-col gap-6"
               >
-                <div class="flex items-center justify-between">
+                <div
+                  class="architecture-workflow__heading flex items-center justify-between"
+                >
                   <div class="flex items-center gap-2">
                     <span
                       class="material-symbols-outlined text-primary text-[20px]"
@@ -1818,7 +1875,7 @@ void main() {
                     </text>
                   </svg>
                   <div
-                    class="w-full flex items-center justify-between text-outline font-code-sm text-code-sm pt-2"
+                    class="architecture-workflow__meta w-full flex items-center justify-between text-outline font-code-sm text-code-sm pt-2"
                   >
                     <span>FRAMEWORK: Model Context Protocol</span>
                     <span>RESPONSE: Typed JSON Context</span>
