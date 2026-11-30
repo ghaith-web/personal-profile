@@ -13,7 +13,7 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap"
       rel="stylesheet"
     />
     <style>
@@ -55,6 +55,137 @@
         max-height: calc(100vh - 4rem);
         overflow-y: auto;
       }
+      header nav[data-active-classes] a,
+      #mobile-menu a {
+        transition:
+          color 200ms ease,
+          background-color 200ms ease,
+          border-color 200ms ease;
+      }
+      header nav[data-active-classes] a:hover,
+      #mobile-menu a:hover {
+        color: #7dd3fc;
+      }
+      .portfolio-interactive {
+        transition:
+          color 200ms ease,
+          background-color 200ms ease,
+          border-color 200ms ease,
+          box-shadow 200ms ease,
+          transform 200ms ease;
+      }
+      .portfolio-interactive:hover {
+        transform: translateY(-1px);
+      }
+      .portfolio-interactive:focus-visible {
+        outline: 2px solid #c5eaff;
+        outline-offset: 3px;
+      }
+      .page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        background: #081326;
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 400ms ease,
+          visibility 400ms ease;
+      }
+      .page-loader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .page-loader__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .page-loader__mark {
+        position: relative;
+        display: grid;
+        width: 3.5rem;
+        height: 3.5rem;
+        place-items: center;
+        margin-bottom: 0.6rem;
+      }
+      .page-loader__ring {
+        position: absolute;
+        inset: 0;
+        border: 2px solid rgba(123, 209, 250, 0.18);
+        border-top-color: #7dd3fc;
+        border-right-color: #a0cde5;
+        border-radius: 50%;
+        animation: loader-spin 900ms linear infinite;
+      }
+      .page-loader__initials {
+        color: #c5eaff;
+        font-family: Inter, sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .page-loader__title {
+        color: #d8e2fd;
+        font-family: Inter, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .page-loader__detail {
+        color: #bec8ce;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.04em;
+      }
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes hero-enter {
+          from {
+            opacity: 0;
+            translate: 0 12px;
+          }
+          to {
+            opacity: 1;
+            translate: 0 0;
+          }
+        }
+        .hero-copy {
+          animation: hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hero-visual {
+          animation: hero-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .page-loader {
+          transition: none;
+        }
+        .page-loader__ring {
+          animation: none;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
 
       @media (max-width: 639px) {
         header > div {
@@ -74,8 +205,8 @@
           line-height: 44px !important;
         }
         h2 {
-          font-size: 28px !important;
-          line-height: 36px !important;
+          font-size: 32px !important;
+          line-height: 40px !important;
         }
         [class*="p-8"] {
           padding: 1.25rem;
@@ -95,7 +226,9 @@
       }
 
       @media (max-width: 420px) {
-        header a[data-path="portfolio-overview"] span:not(.material-symbols-outlined) {
+        header
+          a[data-path="portfolio-overview"]
+          span:not(.material-symbols-outlined) {
           display: none;
         }
         header > div {
@@ -121,93 +254,91 @@
         theme: {
           extend: {
             colors: {
-              "on-tertiary": "#00363e",
-              "surface-container-high": "#242a3a",
-              tertiary: "#2fd9f4",
-              "on-tertiary-container": "#002f36",
-              "on-tertiary-fixed-variant": "#004e5a",
-              "tertiary-fixed": "#a2eeff",
-              "tertiary-fixed-dim": "#2fd9f4",
-              "inverse-primary": "#005ac2",
-              "inverse-surface": "#dde2f8",
-              "surface-container-highest": "#2f3445",
-              "on-secondary": "#003640",
-              "secondary-fixed-dim": "#4cd7f6",
+              "on-tertiary": "#411e65",
+              "surface-container-high": "#202a3e",
+              tertiary: "#f1ddff",
+              "on-tertiary-container": "#66438b",
+              "on-tertiary-fixed-variant": "#59367d",
+              "tertiary-fixed": "#f0dbff",
+              "tertiary-fixed-dim": "#dcb8ff",
+              "inverse-primary": "#006686",
+              "inverse-surface": "#d8e2fd",
+              "surface-container-highest": "#2b354a",
+              "on-secondary": "#003548",
+              "secondary-fixed-dim": "#a0cde5",
               error: "#ffb4ab",
               "error-container": "#93000a",
-              "surface-container-low": "#151b2b",
-              primary: "#adc6ff",
+              "surface-container-low": "#111b2f",
+              primary: "#c5eaff",
               "on-error-container": "#ffdad6",
-              "primary-fixed": "#d8e2ff",
-              "surface-bright": "#33394a",
-              "secondary-fixed": "#acedff",
-              "surface-container": "#191f2f",
-              background: "#0d1322",
-              "primary-container": "#4d8eff",
-              secondary: "#4cd7f6",
-              "on-secondary-fixed-variant": "#004e5c",
-              "on-surface-variant": "#c2c6d6",
-              "tertiary-container": "#009fb4",
-              "surface-container-lowest": "#080e1d",
-              "on-secondary-container": "#00424e",
-              outline: "#8c909f",
-              "surface-dim": "#0d1322",
-              "on-primary": "#002e6a",
-              "secondary-container": "#03b5d3",
-              "on-primary-container": "#00285d",
-              "on-background": "#dde2f8",
-              "primary-fixed-dim": "#adc6ff",
-              "inverse-on-surface": "#2a3040",
-              "on-surface": "#dde2f8",
-              "on-primary-fixed": "#001a42",
-              "outline-variant": "#424754",
-              "on-tertiary-fixed": "#001f25",
-              "surface-variant": "#2f3445",
-              surface: "#0d1322",
+              "primary-fixed": "#c0e8ff",
+              "surface-bright": "#2f394e",
+              "secondary-fixed": "#c0e8ff",
+              "surface-container": "#151f33",
+              background: "#081326",
+              "primary-container": "#7dd3fc",
+              secondary: "#a0cde5",
+              "on-secondary-fixed-variant": "#1c4c60",
+              "on-surface-variant": "#bec8ce",
+              "tertiary-container": "#ddbaff",
+              "surface-container-lowest": "#040e21",
+              "on-secondary-container": "#92bed7",
+              outline: "#899298",
+              "surface-dim": "#081326",
+              "on-primary": "#003547",
+              "secondary-container": "#1f4e63",
+              "on-primary-container": "#005b78",
+              "on-background": "#d8e2fd",
+              "primary-fixed-dim": "#7bd1fa",
+              "inverse-on-surface": "#263045",
+              "on-surface": "#d8e2fd",
+              "on-primary-fixed": "#001e2b",
+              "outline-variant": "#3f484e",
+              "on-tertiary-fixed": "#2b024f",
+              "surface-variant": "#2b354a",
+              surface: "#081326",
               "on-error": "#690005",
-              "on-primary-fixed-variant": "#004395",
-              "surface-tint": "#adc6ff",
-              "on-secondary-fixed": "#001f26",
+              "on-primary-fixed-variant": "#004d66",
+              "surface-tint": "#7bd1fa",
+              "on-secondary-fixed": "#001e2b",
             },
             borderRadius: {
-              DEFAULT: "0.125rem",
-              lg: "0.25rem",
-              xl: "0.5rem",
-              full: "0.75rem",
+              sm: "0.25rem",
+              DEFAULT: "0.5rem",
+              md: "0.75rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
             },
             spacing: {
-              "space-lg": "1.5rem",
               "space-xs": "0.25rem",
-              margin: "1.25rem",
-              "gutter-lg": "2rem",
-              "margin-lg": "4rem",
-              "space-xl": "2.5rem",
-              gutter: "1.5rem",
+              margin: "1.5rem",
+              "space-xl": "2rem",
+              "space-lg": "1.5rem",
+              gutter: "1rem",
               "space-sm": "0.5rem",
               "space-md": "1rem",
-              "margin-md": "2.5rem",
             },
             fontFamily: {
               "body-md": ["Inter"],
               "body-lg": ["Inter"],
-              "label-sm": ["JetBrains Mono"],
-              "headline-sm": ["Geist"],
+              "label-sm": ["Inter"],
+              "headline-sm": ["Inter"],
               "code-sm": ["JetBrains Mono"],
-              "headline-xl-mobile": ["Geist"],
-              "headline-lg": ["Geist"],
-              "headline-md": ["Geist"],
-              "headline-lg-mobile": ["Geist"],
+              "headline-xl-mobile": ["Inter"],
+              "headline-lg": ["Inter"],
+              "headline-md": ["Inter"],
+              "headline-lg-mobile": ["Inter"],
               "code-md": ["JetBrains Mono"],
-              "label-md": ["JetBrains Mono"],
-              "headline-xl": ["Geist"],
+              "label-md": ["Inter"],
+              "headline-xl": ["Inter"],
               "body-sm": ["Inter"],
             },
             fontSize: {
               "body-md": [
-                "15px",
+                "16px",
                 {
                   lineHeight: "24px",
-                  letterSpacing: "-0.005em",
                   fontWeight: "400",
                 },
               ],
@@ -220,10 +351,9 @@
                 },
               ],
               "label-sm": [
-                "10px",
+                "12px",
                 {
-                  lineHeight: "14px",
-                  letterSpacing: "0.08em",
+                  lineHeight: "16px",
                   fontWeight: "500",
                 },
               ],
@@ -245,10 +375,9 @@
                 },
               ],
               "headline-lg": [
-                "40px",
+                "32px",
                 {
-                  lineHeight: "48px",
-                  letterSpacing: "-0.025em",
+                  lineHeight: "40px",
                   fontWeight: "600",
                 },
               ],
@@ -293,8 +422,54 @@
     </script>
   </head>
   <body
+    aria-busy="true"
     class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"
   >
+    <div
+      aria-label="Loading portfolio"
+      aria-live="polite"
+      class="page-loader"
+      id="page-loader"
+      role="status"
+    >
+      <div class="page-loader__content">
+        <div aria-hidden="true" class="page-loader__mark">
+          <span class="page-loader__ring"></span>
+          <span class="page-loader__initials">GB</span>
+        </div>
+        <span class="page-loader__title">Initializing portfolio</span>
+        <span class="page-loader__detail"
+          >Systems · Architecture · Engineering</span
+        >
+      </div>
+    </div>
+    <noscript>
+      <style>
+        #page-loader {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <script>
+      (function initPageLoader() {
+        const loader = document.getElementById("page-loader");
+        if (!loader) return;
+        let isHidden = false;
+        const hideLoader = () => {
+          if (isHidden) return;
+          isHidden = true;
+          document.body.removeAttribute("aria-busy");
+          loader.classList.add("is-hidden");
+          window.setTimeout(() => loader.remove(), 450);
+        };
+        window.addEventListener("load", hideLoader, { once: true });
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) hideLoader();
+        });
+        window.setTimeout(hideLoader, 8000);
+        if (document.readyState === "complete") hideLoader();
+      })();
+    </script>
     <header
       class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
     >
@@ -362,27 +537,13 @@
         </nav>
         <div class="flex items-center gap-space-sm">
           <a
-            class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant/60 font-label-md text-label-md hover:border-secondary hover:text-secondary hover:shadow-[0_0_12px_rgba(76,215,246,0.25)] transition-all"
-            href="#download-cv"
+            class="portfolio-interactive inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant/60 font-label-md text-label-md hover:border-secondary hover:text-secondary hover:shadow-[0_0_12px_rgba(125,211,252,0.25)] transition-all"
+            aria-label="Download both English and French CVs as a ZIP file"
+            download="Ghaith_Ben_Ali_CVs.zip"
+            href="cv/Ghaith_Ben_Ali_CVs.zip"
             ><span class="material-symbols-outlined text-[16px]">download</span
             ><span class="hidden sm:inline">Download CV</span></a
-          ><a
-            class="p-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors flex items-center justify-center border border-outline-variant/40"
-            href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="LinkedIn Profile"
-            ><span class="material-symbols-outlined text-[18px]"
-              >open_in_new</span
-            ></a
           >
-          <div
-            class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
-          >
-            <span class="material-symbols-outlined text-on-primary text-[18px]"
-              >person</span
-            >
-          </div>
           <button
             aria-controls="mobile-menu"
             aria-expanded="false"
@@ -400,13 +561,41 @@
       id="mobile-menu"
     >
       <div class="grid grid-cols-2 gap-2">
-        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#about">About</a>
-        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#experience">Experience</a>
-        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#skills">Skills</a>
-        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#projects">Projects</a>
-        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#architecture">Architecture</a>
-        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#education">Education</a>
-        <a class="col-span-2 rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#contact">Contact</a>
+        <a
+          class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#about"
+          >About</a
+        >
+        <a
+          class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#experience"
+          >Experience</a
+        >
+        <a
+          class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#skills"
+          >Skills</a
+        >
+        <a
+          class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#projects"
+          >Projects</a
+        >
+        <a
+          class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#architecture"
+          >Architecture</a
+        >
+        <a
+          class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#education"
+          >Education</a
+        >
+        <a
+          class="col-span-2 rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary"
+          href="#contact"
+          >Contact</a
+        >
       </div>
     </nav>
     <main class="w-full pt-16 bg-surface min-h-[calc(100vh-140px)]">
@@ -418,7 +607,7 @@
           class="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-30"
         >
           <div
-            class="absolute inset-0 bg-[radial-gradient(#4cd7f6_1px,transparent_1px)] [background-size:32px_32px] opacity-25"
+            class="absolute inset-0 bg-[radial-gradient(#7bd1fa_1px,transparent_1px)] [background-size:32px_32px] opacity-25"
           ></div>
           <div
             class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[700px] bg-primary/10 blur-[140px] rounded-full"
@@ -490,25 +679,25 @@ void main() {
     vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
     
     // Deep obsidian background base
-    vec3 color = vec3(0.035, 0.055, 0.098); // #090e19
+    vec3 color = vec3(0.031, 0.075, 0.149); // #081326
     
     // Very faint technical dot grid
     vec2 grid = fract(p * 18.0) - 0.5;
     float d = length(grid);
     float dots = smoothstep(0.04, 0.01, d) * 0.08;
-    color += vec3(0.18, 0.35, 0.7) * dots;
+    color += vec3(0.482, 0.820, 0.980) * dots;
     
     // Floating dynamic energy lines representing distributed event streams
     float t = u_time * 0.3;
     float wave1 = sin(p.x * 2.8 + t + sin(p.y * 3.0 + t * 0.5)) * 0.15;
     float dist1 = abs(p.y - wave1 - 0.1);
     float glow1 = 0.012 / (dist1 + 0.04);
-    color += vec3(0.15, 0.45, 0.95) * glow1 * 0.6;
+    color += vec3(0.490, 0.827, 0.988) * glow1 * 0.6;
     
     float wave2 = cos(p.x * 3.5 - t * 0.8 + cos(p.y * 2.2)) * 0.2;
     float dist2 = abs(p.y + wave2 + 0.18);
     float glow2 = 0.008 / (dist2 + 0.05);
-    color += vec3(0.05, 0.75, 0.85) * glow2 * 0.45;
+    color += vec3(0.945, 0.867, 1.0) * glow2 * 0.45;
     
     // Subtle radial dark vignette
     float vignette = 1.0 - length(st - 0.5) * 0.85;
@@ -569,17 +758,19 @@ void main() {
           </div>
           <!-- STITCH_SHADER_END:ANIMATION_2 -->
           <div
-            class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center relative z-10"
           >
             <!-- Left Column: Bio & Core Positioning -->
-            <div class="lg:col-span-7 flex flex-col items-start gap-6">
+            <div
+              class="hero-copy lg:col-span-7 flex flex-col items-start gap-6"
+            >
               <!-- Hello & Availability Badges -->
               <div class="flex flex-wrap items-center gap-3">
                 <div
                   class="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container-high border-0 shadow-sm"
                 >
                   <span
-                    class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]"
+                    class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_#7bd1fa]"
                   ></span>
                   <span
                     class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-medium"
@@ -599,8 +790,7 @@ void main() {
                   </span>
                   <span
                     class="font-label-sm text-label-sm text-on-surface-variant"
-                    >Open to High-Impact Opportunities &amp; Architectural
-                    Discussions</span
+                    >Building Scalable Systems &amp; Intelligent Solutions</span
                   >
                 </div>
               </div>
@@ -654,7 +844,7 @@ void main() {
               <!-- Call to Actions -->
               <div class="flex flex-wrap items-center gap-4 pt-2">
                 <a
-                  class="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container font-body-md text-body-md font-medium hover:bg-secondary transition-all shadow-[0_0_24px_-4px_rgba(77,142,255,0.4)]"
+                  class="portfolio-interactive inline-flex items-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container font-body-md text-body-md font-medium hover:bg-secondary transition-all shadow-[0_0_24px_-4px_rgba(125,211,252,0.4)]"
                   href="#projects"
                 >
                   <span>Explore My Work</span>
@@ -663,17 +853,19 @@ void main() {
                   >
                 </a>
                 <a
-                  class="inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-bright transition-all shadow-sm"
-                  href="#download-cv"
+                  class="portfolio-interactive inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-bright transition-all shadow-sm"
+                  aria-label="Download both English and French CVs as a ZIP file"
+                  download="Ghaith_Ben_Ali_CVs.zip"
+                  href="cv/Ghaith_Ben_Ali_CVs.zip"
                 >
                   <span
                     class="material-symbols-outlined text-[18px] text-secondary"
                     >download</span
                   >
-                  <span>Download My CV</span>
+                  <span>Download CV</span>
                 </a>
                 <a
-                  class="inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-all shadow-sm"
+                  class="portfolio-interactive inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-all shadow-sm"
                   href="#contact"
                 >
                   <span>Let's Talk</span>
@@ -681,10 +873,10 @@ void main() {
               </div>
               <!-- Direct Social Access Links -->
               <div
-                class="flex items-center gap-6 pt-4 text-on-surface-variant font-label-md text-label-md"
+                class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 text-on-surface-variant font-label-md text-label-md"
               >
                 <a
-                  class="flex items-center gap-1.5 hover:text-secondary transition-colors"
+                  class="portfolio-interactive flex items-center gap-1.5 hover:text-secondary transition-colors"
                   href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -696,7 +888,7 @@ void main() {
                 </a>
                 <span class="text-outline-variant">•</span>
                 <a
-                  class="flex items-center gap-1.5 hover:text-secondary transition-colors"
+                  class="portfolio-interactive flex items-center gap-1.5 hover:text-secondary transition-colors"
                   href="mailto:ghaithbenali@proton.me"
                 >
                   <span class="material-symbols-outlined text-[18px]"
@@ -708,11 +900,11 @@ void main() {
             </div>
             <!-- Right Column: Interactive Distributed System & AI Visual Topology -->
             <div
-              class="lg:col-span-5 relative w-full flex items-center justify-center"
+              class="hero-visual lg:col-span-5 relative w-full flex items-center justify-center"
             >
               <!-- Visual Backdrop Frame -->
               <div
-                class="w-full rounded-xl bg-surface-container-low p-6 lg:p-8 relative shadow-2xl overflow-hidden backdrop-blur-xl"
+                class="w-full lg:scale-[0.97] rounded-xl bg-surface-container-low p-6 lg:p-8 relative shadow-2xl overflow-hidden backdrop-blur-xl"
               >
                 <!-- Node Topology Header & Telemetry Status -->
                 <div class="flex items-center justify-between pb-6 mb-6">
@@ -727,20 +919,17 @@ void main() {
                         class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
                         >Cluster Topology</span
                       >
-                      <span class="font-code-sm text-code-sm text-primary"
-                        >sys://cluster.v5.production</span
-                      >
                     </div>
                   </div>
                   <div
                     class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high shadow-sm"
                   >
                     <span
-                      class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]"
+                      class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#7bd1fa]"
                     ></span>
                     <span
                       class="font-label-sm text-label-sm text-secondary font-medium"
-                      >99.99% OK</span
+                      >Distributed Systems</span
                     >
                   </div>
                 </div>
@@ -795,7 +984,7 @@ void main() {
                       stroke-width="1.5"
                     ></path>
                     <!-- Pulsing active data packet along central hub -->
-                    <circle cx="200" cy="155" fill="#4cd7f6" r="4">
+                    <circle cx="200" cy="155" fill="#7bd1fa" r="4">
                       <animate
                         attributeName="opacity"
                         dur="2s"
@@ -913,7 +1102,7 @@ void main() {
                   </div>
                   <!-- Central Node: Core Integration Hub -->
                   <div
-                    class="w-14 h-14 rounded-full bg-surface-container-highest shadow-[0_0_24px_rgba(76,215,246,0.3)] flex items-center justify-center relative z-10"
+                    class="w-14 h-14 rounded-full bg-surface-container-highest shadow-[0_0_24px_rgba(125,211,252,0.3)] flex items-center justify-center relative z-10"
                   >
                     <span
                       class="material-symbols-outlined text-secondary text-[24px]"
@@ -921,35 +1110,26 @@ void main() {
                     >
                   </div>
                 </div>
-                <!-- Bottom Telemetry Badges Strip -->
+                <!-- Engineering Characteristics -->
                 <div
                   class="grid grid-cols-3 gap-2 pt-4 bg-surface-container-lowest/80 rounded p-3 shadow-inner"
                 >
                   <div class="flex flex-col items-center">
-                    <span class="font-code-sm text-code-sm text-outline"
-                      >LATENCY</span
-                    >
                     <span
-                      class="font-label-md text-label-md text-secondary font-semibold"
-                      >&lt;12ms avg</span
+                      class="font-label-sm text-label-sm text-secondary font-semibold text-center leading-tight"
+                      >Distributed Processing</span
                     >
                   </div>
                   <div class="flex flex-col items-center">
-                    <span class="font-code-sm text-code-sm text-outline"
-                      >EVENT BUS</span
-                    >
                     <span
-                      class="font-label-md text-label-md text-primary font-semibold"
-                      >Async Ack</span
+                      class="font-label-sm text-label-sm text-primary font-semibold text-center leading-tight"
+                      >Event-Driven Workflows</span
                     >
                   </div>
                   <div class="flex flex-col items-center">
-                    <span class="font-code-sm text-code-sm text-outline"
-                      >NODE ID</span
-                    >
                     <span
-                      class="font-label-md text-label-md text-on-surface font-semibold"
-                      >GB / 0x01</span
+                      class="font-label-sm text-label-sm text-on-surface font-semibold text-center leading-tight"
+                      >Asynchronous Communication</span
                     >
                   </div>
                 </div>
@@ -1297,35 +1477,35 @@ void main() {
                     <!-- Flow sequence connections -->
                     <path
                       d="M 95 60 L 135 60"
-                      stroke="#424754"
+                      stroke="#3f484e"
                       stroke-dasharray="3 3"
                       stroke-width="2"
                     ></path>
                     <polygon
-                      fill="#424754"
+                      fill="#3f484e"
                       points="135,57 141,60 135,63"
                     ></polygon>
                     <path
                       d="M 225 60 L 265 60"
-                      stroke="#424754"
+                      stroke="#3f484e"
                       stroke-width="2"
                     ></path>
                     <polygon
-                      fill="#424754"
+                      fill="#3f484e"
                       points="265,57 271,60 265,63"
                     ></polygon>
                     <path
                       d="M 355 60 L 395 60"
-                      stroke="#424754"
+                      stroke="#3f484e"
                       stroke-width="2"
                     ></path>
                     <polygon
-                      fill="#424754"
+                      fill="#3f484e"
                       points="395,57 401,60 395,63"
                     ></polygon>
                     <!-- Box 1 -->
                     <rect
-                      fill="#191f2f"
+                      fill="#111b2f"
                       height="56"
                       rx="4"
                       width="90"
@@ -1333,8 +1513,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#dde2f8"
-                      font-family="Geist"
+                      fill="#d8e2fd"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="500"
                       text-anchor="middle"
@@ -1344,7 +1524,7 @@ void main() {
                       CRM / Apps
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1355,7 +1535,7 @@ void main() {
                     </text>
                     <!-- Box 2 -->
                     <rect
-                      fill="#191f2f"
+                      fill="#111b2f"
                       height="56"
                       rx="4"
                       width="85"
@@ -1363,8 +1543,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#adc6ff"
-                      font-family="Geist"
+                      fill="#c5eaff"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="500"
                       text-anchor="middle"
@@ -1374,7 +1554,7 @@ void main() {
                       API Layer
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1385,7 +1565,7 @@ void main() {
                     </text>
                     <!-- Box 3 -->
                     <rect
-                      fill="#242a3a"
+                      fill="#202a3e"
                       height="56"
                       rx="4"
                       width="85"
@@ -1393,8 +1573,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#4cd7f6"
-                      font-family="Geist"
+                      fill="#7bd1fa"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="600"
                       text-anchor="middle"
@@ -1404,7 +1584,7 @@ void main() {
                       Message Bus
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1415,7 +1595,7 @@ void main() {
                     </text>
                     <!-- Box 4 -->
                     <rect
-                      fill="#191f2f"
+                      fill="#111b2f"
                       height="56"
                       rx="4"
                       width="115"
@@ -1423,8 +1603,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#dde2f8"
-                      font-family="Geist"
+                      fill="#d8e2fd"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="500"
                       text-anchor="middle"
@@ -1434,7 +1614,7 @@ void main() {
                       Elasticsearch
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1488,35 +1668,35 @@ void main() {
                     <!-- Flow sequence connections -->
                     <path
                       d="M 95 60 L 135 60"
-                      stroke="#4cd7f6"
+                      stroke="#7bd1fa"
                       stroke-width="2"
                     ></path>
                     <polygon
-                      fill="#4cd7f6"
+                      fill="#7bd1fa"
                       points="135,57 141,60 135,63"
                     ></polygon>
                     <path
                       d="M 235 60 L 275 60"
-                      stroke="#4cd7f6"
+                      stroke="#7bd1fa"
                       stroke-width="2"
                     ></path>
                     <polygon
-                      fill="#4cd7f6"
+                      fill="#7bd1fa"
                       points="275,57 281,60 275,63"
                     ></polygon>
                     <path
                       d="M 375 60 L 415 60"
-                      stroke="#4cd7f6"
+                      stroke="#7bd1fa"
                       stroke-dasharray="3 3"
                       stroke-width="2"
                     ></path>
                     <polygon
-                      fill="#4cd7f6"
+                      fill="#7bd1fa"
                       points="415,57 421,60 415,63"
                     ></polygon>
                     <!-- Box 1 -->
                     <rect
-                      fill="#191f2f"
+                      fill="#111b2f"
                       height="56"
                       rx="4"
                       width="90"
@@ -1524,8 +1704,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#dde2f8"
-                      font-family="Geist"
+                      fill="#d8e2fd"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="500"
                       text-anchor="middle"
@@ -1535,7 +1715,7 @@ void main() {
                       AI Agent
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1546,7 +1726,7 @@ void main() {
                     </text>
                     <!-- Box 2 -->
                     <rect
-                      fill="#242a3a"
+                      fill="#202a3e"
                       height="56"
                       rx="4"
                       width="95"
@@ -1554,8 +1734,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#4cd7f6"
-                      font-family="Geist"
+                      fill="#7bd1fa"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="600"
                       text-anchor="middle"
@@ -1565,7 +1745,7 @@ void main() {
                       MCP Service
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1576,7 +1756,7 @@ void main() {
                     </text>
                     <!-- Box 3 -->
                     <rect
-                      fill="#191f2f"
+                      fill="#111b2f"
                       height="56"
                       rx="4"
                       width="95"
@@ -1584,8 +1764,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#adc6ff"
-                      font-family="Geist"
+                      fill="#c5eaff"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="500"
                       text-anchor="middle"
@@ -1595,7 +1775,7 @@ void main() {
                       Structured Query
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -1606,7 +1786,7 @@ void main() {
                     </text>
                     <!-- Box 4 -->
                     <rect
-                      fill="#191f2f"
+                      fill="#111b2f"
                       height="56"
                       rx="4"
                       width="95"
@@ -1614,8 +1794,8 @@ void main() {
                       y="32"
                     ></rect>
                     <text
-                      fill="#dde2f8"
-                      font-family="Geist"
+                      fill="#d8e2fd"
+                      font-family="Inter"
                       font-size="11"
                       font-weight="500"
                       text-anchor="middle"
@@ -1625,7 +1805,7 @@ void main() {
                       Core Services
                     </text>
                     <text
-                      fill="#8c909f"
+                      fill="#bec8ce"
                       font-family="JetBrains Mono"
                       font-size="9"
                       text-anchor="middle"
@@ -3146,7 +3326,7 @@ void main() {
                             >Email Address</span
                           >
                           <a
-                            class="font-body-sm text-body-sm text-on-surface hover:text-secondary truncate"
+                            class="portfolio-interactive font-body-sm text-body-sm text-on-surface hover:text-secondary truncate"
                             href="mailto:ghaithbenali@proton.me"
                             id="email-text"
                             >ghaithbenali@proton.me</a
@@ -3187,7 +3367,7 @@ void main() {
                     <!-- LinkedIn Direct Profile Link -->
                     <div class="pt-2">
                       <a
-                        class="w-full flex items-center justify-between p-3.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors group"
+                        class="portfolio-interactive w-full flex items-center justify-between p-3.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors group"
                         href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
                         rel="noopener noreferrer"
                         target="_blank"
@@ -3240,7 +3420,8 @@ void main() {
                       >Transmit Direct Message</span
                     >
                   </div>
-                  <span class="hidden sm:inline font-code-sm text-code-sm text-outline"
+                  <span
+                    class="hidden sm:inline font-code-sm text-code-sm text-outline"
                     >PROTO://SMTP_WRAPPER</span
                   >
                 </div>
@@ -3255,7 +3436,7 @@ void main() {
                         Your Full Name <span class="text-error">*</span>
                       </label>
                       <input
-                        class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
+                        class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
                         id="contact-name"
                         placeholder="e.g. Alex Vance"
                         required=""
@@ -3271,7 +3452,7 @@ void main() {
                         Your Email Address <span class="text-error">*</span>
                       </label>
                       <input
-                        class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
+                        class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
                         id="contact-email"
                         placeholder="e.g. alex@enterprise.com"
                         required=""
@@ -3288,7 +3469,7 @@ void main() {
                       Subject Matter <span class="text-error">*</span>
                     </label>
                     <input
-                      class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
+                      class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
                       id="contact-subject"
                       placeholder="Architectural Consultation / Backend Engineering Role"
                       required=""
@@ -3304,7 +3485,7 @@ void main() {
                       Project Scope or Message <span class="text-error">*</span>
                     </label>
                     <textarea
-                      class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary resize-y shadow-inner"
+                      class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary resize-y shadow-inner"
                       id="contact-message"
                       placeholder="Provide a brief summary of the technical specifications, requirements, or role overview..."
                       required=""
@@ -3316,7 +3497,7 @@ void main() {
                     class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4"
                   >
                     <button
-                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded bg-primary-container text-on-primary-container font-body-md text-body-md font-medium hover:bg-secondary transition-all shadow-[0_0_24px_-4px_rgba(77,142,255,0.4)]"
+                      class="portfolio-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded bg-primary-container text-on-primary-container font-body-md text-body-md font-medium hover:bg-secondary transition-all shadow-[0_0_24px_-4px_rgba(125,211,252,0.4)]"
                       id="form-submit-btn"
                       type="submit"
                     >
@@ -3361,7 +3542,8 @@ void main() {
                   '<span class="material-symbols-outlined text-[20px]">menu</span>';
               };
               menuButton.addEventListener("click", () => {
-                const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+                const isOpen =
+                  menuButton.getAttribute("aria-expanded") === "true";
                 if (isOpen) {
                   closeMenu();
                 } else {
@@ -3450,7 +3632,7 @@ void main() {
         <div class="flex flex-col items-center md:items-start gap-space-xs">
           <div class="flex items-center gap-space-xs">
             <span
-              class="inline-block w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]"
+              class="inline-block w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#7bd1fa]"
             ></span
             ><span
               class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider"
@@ -3458,28 +3640,32 @@ void main() {
             >
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant">
-            © 2026 Ghaith Ben Ali. Designed and engineered with attention to
-            detail.
+            © <span id="copyright-year">2026</span> Ghaith Ben Ali. Designed
+            and engineered with attention to detail.
           </p>
         </div>
         <div class="flex items-center gap-gutter">
           <a
-            class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            class="portfolio-interactive font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
             href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
             rel="noopener noreferrer"
             target="_blank"
             >LinkedIn</a
           ><a
-            class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            class="portfolio-interactive font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
             href="#contact"
             >Contact</a
           ><a
-            class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            class="portfolio-interactive font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
             href="#architecture"
             >Architecture</a
           >
         </div>
       </div>
     </footer>
+    <script>
+      document.getElementById("copyright-year").textContent =
+        new Date().getFullYear();
+    </script>
   </body>
 </html>

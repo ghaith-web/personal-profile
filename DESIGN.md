@@ -1,86 +1,85 @@
 ---
-name: Obsidian Architectural Portfolio
+name: Glacier
 colors:
-  surface: '#0d1322'
-  surface-dim: '#0d1322'
-  surface-bright: '#33394a'
-  surface-container-lowest: '#080e1d'
-  surface-container-low: '#151b2b'
-  surface-container: '#191f2f'
-  surface-container-high: '#242a3a'
-  surface-container-highest: '#2f3445'
-  on-surface: '#dde2f8'
-  on-surface-variant: '#c2c6d6'
-  inverse-surface: '#dde2f8'
-  inverse-on-surface: '#2a3040'
-  outline: '#8c909f'
-  outline-variant: '#424754'
-  surface-tint: '#adc6ff'
-  primary: '#adc6ff'
-  on-primary: '#002e6a'
-  primary-container: '#4d8eff'
-  on-primary-container: '#00285d'
-  inverse-primary: '#005ac2'
-  secondary: '#4cd7f6'
-  on-secondary: '#003640'
-  secondary-container: '#03b5d3'
-  on-secondary-container: '#00424e'
-  tertiary: '#2fd9f4'
-  on-tertiary: '#00363e'
-  tertiary-container: '#009fb4'
-  on-tertiary-container: '#002f36'
+  surface: '#081326'
+  surface-dim: '#081326'
+  surface-bright: '#2f394e'
+  surface-container-lowest: '#040e21'
+  surface-container-low: '#111b2f'
+  surface-container: '#151f33'
+  surface-container-high: '#202a3e'
+  surface-container-highest: '#2b354a'
+  on-surface: '#d8e2fd'
+  on-surface-variant: '#bec8ce'
+  inverse-surface: '#d8e2fd'
+  inverse-on-surface: '#263045'
+  outline: '#899298'
+  outline-variant: '#3f484e'
+  surface-tint: '#7bd1fa'
+  primary: '#c5eaff'
+  on-primary: '#003547'
+  primary-container: '#7dd3fc'
+  on-primary-container: '#005b78'
+  inverse-primary: '#006686'
+  secondary: '#a0cde5'
+  on-secondary: '#003548'
+  secondary-container: '#1f4e63'
+  on-secondary-container: '#92bed7'
+  tertiary: '#f1ddff'
+  on-tertiary: '#411e65'
+  tertiary-container: '#ddbaff'
+  on-tertiary-container: '#66438b'
   error: '#ffb4ab'
   on-error: '#690005'
   error-container: '#93000a'
   on-error-container: '#ffdad6'
-  primary-fixed: '#d8e2ff'
-  primary-fixed-dim: '#adc6ff'
-  on-primary-fixed: '#001a42'
-  on-primary-fixed-variant: '#004395'
-  secondary-fixed: '#acedff'
-  secondary-fixed-dim: '#4cd7f6'
-  on-secondary-fixed: '#001f26'
-  on-secondary-fixed-variant: '#004e5c'
-  tertiary-fixed: '#a2eeff'
-  tertiary-fixed-dim: '#2fd9f4'
-  on-tertiary-fixed: '#001f25'
-  on-tertiary-fixed-variant: '#004e5a'
-  background: '#0d1322'
-  on-background: '#dde2f8'
-  surface-variant: '#2f3445'
+  primary-fixed: '#c0e8ff'
+  primary-fixed-dim: '#7bd1fa'
+  on-primary-fixed: '#001e2b'
+  on-primary-fixed-variant: '#004d66'
+  secondary-fixed: '#c0e8ff'
+  secondary-fixed-dim: '#a0cde5'
+  on-secondary-fixed: '#001e2b'
+  on-secondary-fixed-variant: '#1c4c60'
+  tertiary-fixed: '#f0dbff'
+  tertiary-fixed-dim: '#dcb8ff'
+  on-tertiary-fixed: '#2b024f'
+  on-tertiary-fixed-variant: '#59367d'
+  background: '#081326'
+  on-background: '#d8e2fd'
+  surface-variant: '#2b354a'
 typography:
   headline-xl:
-    fontFamily: Geist
+    fontFamily: Inter
     fontSize: 56px
     fontWeight: '600'
     lineHeight: 64px
     letterSpacing: -0.03em
   headline-xl-mobile:
-    fontFamily: Geist
+    fontFamily: Inter
     fontSize: 36px
     fontWeight: '600'
     lineHeight: 44px
     letterSpacing: -0.02em
   headline-lg:
-    fontFamily: Geist
-    fontSize: 40px
+    fontFamily: Inter
+    fontSize: 32px
     fontWeight: '600'
-    lineHeight: 48px
-    letterSpacing: -0.025em
+    lineHeight: 40px
   headline-lg-mobile:
-    fontFamily: Geist
+    fontFamily: Inter
     fontSize: 28px
     fontWeight: '600'
     lineHeight: 36px
     letterSpacing: -0.02em
   headline-md:
-    fontFamily: Geist
+    fontFamily: Inter
     fontSize: 28px
     fontWeight: '500'
     lineHeight: 36px
     letterSpacing: -0.02em
   headline-sm:
-    fontFamily: Geist
+    fontFamily: Inter
     fontSize: 20px
     fontWeight: '500'
     lineHeight: 28px
@@ -93,10 +92,9 @@ typography:
     letterSpacing: -0.01em
   body-md:
     fontFamily: Inter
-    fontSize: 15px
+    fontSize: 16px
     fontWeight: '400'
     lineHeight: 24px
-    letterSpacing: -0.005em
   body-sm:
     fontFamily: Inter
     fontSize: 13px
@@ -113,115 +111,90 @@ typography:
     fontWeight: '400'
     lineHeight: 18px
   label-md:
-    fontFamily: JetBrains Mono
+    fontFamily: Inter
     fontSize: 12px
     fontWeight: '500'
     lineHeight: 16px
     letterSpacing: 0.05em
   label-sm:
-    fontFamily: JetBrains Mono
-    fontSize: 10px
+    fontFamily: Inter
+    fontSize: 12px
     fontWeight: '500'
-    lineHeight: 14px
-    letterSpacing: 0.08em
+    lineHeight: 16px
 rounded:
-  sm: 0.125rem
-  DEFAULT: 0.25rem
-  md: 0.375rem
-  lg: 0.5rem
-  xl: 0.75rem
+  sm: 0.25rem
+  DEFAULT: 0.5rem
+  md: 0.75rem
+  lg: 1rem
+  xl: 1.5rem
   full: 9999px
 spacing:
-  gutter: 1.5rem
-  gutter-lg: 2rem
-  margin: 1.25rem
-  margin-md: 2.5rem
-  margin-lg: 4rem
+  gutter: 1rem
+  margin: 1.5rem
   space-xs: 0.25rem
   space-sm: 0.5rem
   space-md: 1rem
   space-lg: 1.5rem
-  space-xl: 2.5rem
+  space-xl: 2rem
 ---
 
 ## Brand & Style
-The brand personality embodies technical authority, architectural precision, and refined execution. Tailored for top-tier engineering leadership, international venture studios, and tech giants, the visual tone avoids gimmicks in favor of crisp systems-level clarity. 
-
-The aesthetic sits at the intersection of **Technical Minimalism** and **Refined Glassmorphism**:
-- Deep obsidian foundations reminiscent of developer-centric runtime environments.
-- Structural hairline dividers, micro-grid backdrops, and schematic layouts that convey senior systems-level thinking.
-- Electric sapphire and cyan highlights deployed with discipline—signaling status, runtime metrics, links, and high-priority interactions without visual fatigue.
-- Restrained frosted glass overlays that create functional layering rather than decorative clutter.
+The design system embraces a **Modern & Vibrant** aesthetic tailored for a dark color mode environment. It evokes a sense of clarity, efficiency, and high-tech sophistication, using crisp contrast and luminous accents to guide the user's attention.
 
 ## Colors
-The palette is engineered specifically for deep dark mode, minimizing visual noise while optimizing contrast for complex technical deliverables and code samples.
-
-- **Primary Canvas & Base Surfaces:** Deep obsidian (`#060913` to `#0B1120`) forms the foundation. Canvas elements never use pure black (`#000000`), maintaining depth and color fidelity under variable ambient lighting.
-- **Surface Elevation:** Secondary cards and module panels rely on slate hues (`#111827`, `#1E293B`) with alpha transitions (`rgba(17, 24, 39, 0.7)` to `rgba(30, 41, 59, 0.6)`).
-- **Accents:** Electric Sapphire (`#3B82F6`) provides focused primary affordances (CTA buttons, active tab indicators, commit points). Vibrant Cyan (`#06B6D4` / `#22D3EE`) serves as the architectural pulse, used for status indicators, active pipeline steps, metric callouts, and inline code links.
-- **Borders & Rules:** Strict use of slate-800 (`#1E293B`) at 80% opacity or subtle semi-transparent white (`rgba(255, 255, 255, 0.08)`) to preserve structural clarity without overpowering content.
-- **Text & Foreground:** Primary text renders in crisp ice white (`#F8FAFC`), secondary body text in muted cool slate (`#94A3B8`), and tertiary metadata/labels in slate (`#64748B`).
+The Glacier palette combines deep navy surfaces (`#081326`) with crisp cyan accents (`#7dd3fc`), cool secondary tones (`#a0cde5`), and soft lavender highlights (`#f1ddff`).
 
 ## Typography
-Typography is treated as a core architectural asset. The combination balances technical density with readability:
-
-- **Geist (Display & Headings):** Delivers clean geometry, precise horizontal metrics, and an unapologetically modern software aesthetic. Headlines command attention through tight letter-spacing and firm weights without feeling heavy.
-- **Inter (Body & Content):** Selected for extended system write-ups, architecture breakdowns, and career summaries due to its tall x-height, neutral tone, and effortless multi-screen legibility.
-- **JetBrains Mono (Code, Metrics, Chips, and Metadata):** Grounding technical elements—such as system latencies, commit hashes, tag indicators, and terminal demonstrations—in an authentic developer environment. Labels use upper or standard case with intentional tracking to provide schematic hierarchy.
+**Inter** is used across headlines, body text, and labels for a legible, modern voice. **JetBrains Mono** is reserved for code-like identifiers and technical readouts.
 
 ## Layout & Spacing
-The layout relies on a **12-column responsive fluid grid** bounded by an ultra-wide max container width of `1280px` to maintain strict visual alignment across high-resolution displays.
-
-- **Breakpoints:** Mobile (`< 768px`), Tablet (`768px - 1024px`), Desktop (`> 1024px`).
-- **Mobile Rules:** Grids collapse to a single or dual-column stream. Margins adjust down to `1.25rem` (`margin`), and internal card paddings scale from `space-lg` to `space-md` to preserve viewport efficiency.
-- **Desktop Rules:** Complex multi-column arrangements allow technical project breakdowns to sit side-by-side with interactive architecture diagrams, code diffs, or benchmark telemetry.
-- **Micro-Grid Backgrounds:** Primary sections incorporate an optional background SVG coordinate grid (subtle 32px or 64px repeat) masked with a radial gradient fade, echoing blueprint schematics without disrupting text legibility.
+The responsive fluid grid uses a `1rem` gutter and `1.5rem` outer margin. Spacing tokens from `space-xs` through `space-xl` maintain a consistent rhythm across device sizes.
 
 ## Elevation & Depth
 This design system avoids traditional drop shadows in favor of **structural illumination and ambient optical diffusion**:
 
-- **Low-Contrast Hairlines:** Elevation levels are primarily demarcated using hairline borders (`1px solid rgba(30, 41, 59, 0.8)` or `rgba(255, 255, 255, 0.08)`).
+- **Low-Contrast Hairlines:** Elevation levels use subtle blue-gray outlines (`#3f484e`) and low-contrast surface layering.
 - **Glassmorphic Tiers:**
-  - *Tier 0 (Base Canvas):* `#060913` to `#0B1120`.
-  - *Tier 1 (Cards, Code Blocks, Panels):* `rgba(17, 24, 39, 0.65)` with `backdrop-filter: blur(12px)`.
-  - *Tier 2 (Modals, Dropdowns, Sticky Header):* `rgba(11, 17, 32, 0.85)` with `backdrop-filter: blur(16px)` and a subtle inset highlight border (`1px solid rgba(255, 255, 255, 0.12)`).
-- **Electric Glow & Conic Accents:** Key interaction nodes (featured systems, active buttons, live deployment cards) feature an ambient radial or conic glow: `0 0 24px -4px rgba(59, 130, 246, 0.25)`. Active status tags utilize cyan ambient glows (`0 0 12px rgba(6, 182, 212, 0.4)`).
+  - *Tier 0 (Base Canvas):* `#081326`.
+  - *Tier 1 (Cards and Panels):* `#111b2f` and `#151f33`.
+  - *Tier 2 (Raised Surfaces):* `#202a3e` and `#2b354a`.
+- **Cyan Accents:** Primary controls and active states use `#7dd3fc`, with `#7bd1fa` for softer ambient highlights.
 
 ## Shapes
-A soft geometric radius (`roundedness: 1`) reflects industrial engineering standards: deliberate, stable, and disciplined.
+A consistent radius scale softens the interface while keeping controls and panels structured.
 
-- **Micro-elements & Badges:** `4px` (`0.25rem`) border radius maintains a sharp, technical stamp look.
-- **Cards, Code Containers, & Modules:** `8px` (`0.5rem`, `rounded-lg`) creates an architectural panel appearance without excessive consumer-app roundness.
-- **Overlays & Dialogs:** `12px` (`0.75rem`, `rounded-xl`) for elevated overlays and major project previews.
+- **Small Elements:** `4px` (`0.25rem`).
+- **Default Controls:** `8px` (`0.5rem`).
+- **Cards and Dialogs:** `12px` to `24px` (`0.75rem` to `1.5rem`).
 - **Pills (Strict Exception):** Terminal status dots and live pulse indicators remain strictly round (`50%`), whereas category tags remain boxed with gentle 4px edges.
 
 ## Components
 
 ### Buttons
-- **Primary:** Background in Electric Sapphire (`#3B82F6`), text in `#FFFFFF`, font `Inter` 500, `rounded` (4px). On hover: shifts toward Cyan tint (`#2563EB`) with a subtle sapphire backlight glow.
-- **Secondary / Outline:** Background in `rgba(17, 24, 39, 0.6)`, border `1px solid rgba(30, 41, 59, 0.9)`, text in `#F8FAFC`. On hover: border transitions to `rgba(59, 130, 246, 0.5)` and text shifts to `#22D3EE`.
-- **Ghost / Code Action:** Monospace font (`JetBrains Mono`), transparent background, slate text (`#94A3B8`). On hover: text turns `#F8FAFC` with a background fill of `rgba(30, 41, 59, 0.4)`.
+- **Primary:** Background in cyan (`#7dd3fc`), text in `#005b78`, font `Inter` 500, `rounded` (8px). On hover: shifts toward pale blue (`#c5eaff`) with a subtle cyan backlight glow.
+- **Secondary / Outline:** Background in `rgba(21, 31, 51, 0.6)`, border `1px solid rgba(63, 72, 78, 0.9)`, text in `#d8e2fd`. On hover: border transitions to `rgba(125, 211, 252, 0.5)` and text shifts to `#c5eaff`.
+- **Ghost / Code Action:** Monospace font (`JetBrains Mono`), transparent background, muted blue-gray text (`#bec8ce`). On hover: text turns `#d8e2fd` with a background fill of `rgba(32, 42, 62, 0.4)`.
 
 ### Chips & Badges
-- Built using `JetBrains Mono` at `label-sm` or `label-md`.
-- Encased in a `1px` border of `rgba(30, 41, 59, 0.9)` with a tinted background (`rgba(17, 24, 39, 0.5)`).
-- Tech stack chips (e.g., `Kubernetes`, `Go`, `TypeScript`, `Distributed Systems`) feature a subtle left-side dot indicator colored in sapphire or cyan.
+- Built using `Inter` at `label-sm` or `label-md`.
+- Encased in a `1px` border of `rgba(63, 72, 78, 0.9)` with a tinted background (`rgba(21, 31, 51, 0.5)`).
+- Tech stack chips (e.g., `Kubernetes`, `Go`, `TypeScript`, `Distributed Systems`) feature a subtle left-side dot indicator colored in cyan or pale blue.
 
 ### Cards & Project Showcases
-- Surface: Glassmorphic slate (`rgba(17, 24, 39, 0.6)`), border `1px solid rgba(30, 41, 59, 0.8)`.
+- Surface: Glassmorphic navy (`rgba(21, 31, 51, 0.6)`), border `1px solid rgba(63, 72, 78, 0.8)`.
 - Internal Layout: Card headers include a monospace breadcrumb path (e.g., `projects/engine/core.go`) or timestamp, a bold `headline-sm` title, structured metadata bullet metrics, and interactive link anchors.
-- Interactive state: Gentle vertical translation (`translate-y(-2px)`) accompanied by border illumination (`rgba(59, 130, 246, 0.4)`).
+- Interactive state: Gentle vertical translation (`translate-y(-2px)`) accompanied by border illumination (`rgba(125, 211, 252, 0.4)`).
 
 ### Input Fields & Search Bars
 - Used for interactive demo toggles, repository filtering, or contact terminal prompts.
-- Background: `#0B1120`, border `1px solid #1E293B`, text `#F8FAFC`, placeholder `#64748B`.
-- Focused state: Hairline border glows `#3B82F6` with an inner ring shadow of `0 0 0 1px #3B82F6`. Monospaced helper hints embedded inside the field right-hand edge (e.g., `⌘K`).
+- Background: `#081326`, border `1px solid #3f484e`, text `#d8e2fd`, placeholder `#899298`.
+- Focused state: Hairline border glows `#7dd3fc` with an inner ring shadow of `0 0 0 1px #7dd3fc`. Monospaced helper hints embedded inside the field right-hand edge (e.g., `⌘K`).
 
 ### Architectural Diagram Modules
 - Dedicated container for flowcharts, topology maps, and pipeline sequences.
-- Styled with embedded SVG node boxes, slate hairline interconnect paths, and animated cyan data-flow packets (`@keyframes flow`).
+- Styled with embedded SVG node boxes, blue-gray hairline interconnect paths, and animated cyan data-flow packets.
 - Node containers share card styling with an added inset glow to denote active execution nodes.
 
 ### Code & Benchmark Blocks
-- Integrated terminal framing featuring simulated traffic light control dots (`#EF4444`, `#F59E0B`, `#10B981`) or simple tabbed file names (`JetBrains Mono`).
-- Code syntax highlighting: Base text in slate ice (`#E2E8F0`), keywords in electric sapphire (`#60A5FA`), strings in emerald (`#34D399`), and function declarations in vibrant cyan (`#22D3EE`).
+- Integrated terminal framing featuring simulated traffic light control dots (`#EF4444`, `#F59E0B`, `#7dd3fc`) or simple tabbed file names (`JetBrains Mono`).
+- Code syntax highlighting: Base text in cool white (`#d8e2fd`), keywords in pale blue (`#c5eaff`), strings in cool blue (`#a0cde5`), and function declarations in lavender (`#f1ddff`).
