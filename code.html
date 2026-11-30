@@ -1,0 +1,3485 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        html {
+          overflow-x: hidden;
+          scroll-behavior: smooth;
+        }
+        body {
+          overscroll-behavior: none;
+          min-width: 0;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      img,
+      svg {
+        max-width: 100%;
+      }
+      section {
+        scroll-margin-top: 4rem;
+      }
+      #mobile-menu {
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+      }
+
+      @media (max-width: 639px) {
+        header > div {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+        section {
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+        }
+        section[id] {
+          padding-top: 4rem !important;
+          padding-bottom: 4rem !important;
+        }
+        h1 {
+          font-size: 36px !important;
+          line-height: 44px !important;
+        }
+        h2 {
+          font-size: 28px !important;
+          line-height: 36px !important;
+        }
+        [class*="p-8"] {
+          padding: 1.25rem;
+        }
+        [class*="p-10"] {
+          padding: 1.25rem;
+        }
+        [class*="gap-12"] {
+          gap: 2rem;
+        }
+        [class*="h-[320px]"] {
+          height: 280px;
+        }
+        [class*="h-[850px]"] {
+          height: 620px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        header a[data-path="portfolio-overview"] span:not(.material-symbols-outlined) {
+          display: none;
+        }
+        header > div {
+          gap: 0.5rem;
+        }
+        h1 {
+          font-size: 32px !important;
+          line-height: 40px !important;
+        }
+      }
+
+      @media (min-width: 640px) and (max-width: 1023px) {
+        section {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#00363e",
+              "surface-container-high": "#242a3a",
+              tertiary: "#2fd9f4",
+              "on-tertiary-container": "#002f36",
+              "on-tertiary-fixed-variant": "#004e5a",
+              "tertiary-fixed": "#a2eeff",
+              "tertiary-fixed-dim": "#2fd9f4",
+              "inverse-primary": "#005ac2",
+              "inverse-surface": "#dde2f8",
+              "surface-container-highest": "#2f3445",
+              "on-secondary": "#003640",
+              "secondary-fixed-dim": "#4cd7f6",
+              error: "#ffb4ab",
+              "error-container": "#93000a",
+              "surface-container-low": "#151b2b",
+              primary: "#adc6ff",
+              "on-error-container": "#ffdad6",
+              "primary-fixed": "#d8e2ff",
+              "surface-bright": "#33394a",
+              "secondary-fixed": "#acedff",
+              "surface-container": "#191f2f",
+              background: "#0d1322",
+              "primary-container": "#4d8eff",
+              secondary: "#4cd7f6",
+              "on-secondary-fixed-variant": "#004e5c",
+              "on-surface-variant": "#c2c6d6",
+              "tertiary-container": "#009fb4",
+              "surface-container-lowest": "#080e1d",
+              "on-secondary-container": "#00424e",
+              outline: "#8c909f",
+              "surface-dim": "#0d1322",
+              "on-primary": "#002e6a",
+              "secondary-container": "#03b5d3",
+              "on-primary-container": "#00285d",
+              "on-background": "#dde2f8",
+              "primary-fixed-dim": "#adc6ff",
+              "inverse-on-surface": "#2a3040",
+              "on-surface": "#dde2f8",
+              "on-primary-fixed": "#001a42",
+              "outline-variant": "#424754",
+              "on-tertiary-fixed": "#001f25",
+              "surface-variant": "#2f3445",
+              surface: "#0d1322",
+              "on-error": "#690005",
+              "on-primary-fixed-variant": "#004395",
+              "surface-tint": "#adc6ff",
+              "on-secondary-fixed": "#001f26",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-lg": "1.5rem",
+              "space-xs": "0.25rem",
+              margin: "1.25rem",
+              "gutter-lg": "2rem",
+              "margin-lg": "4rem",
+              "space-xl": "2.5rem",
+              gutter: "1.5rem",
+              "space-sm": "0.5rem",
+              "space-md": "1rem",
+              "margin-md": "2.5rem",
+            },
+            fontFamily: {
+              "body-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "label-sm": ["JetBrains Mono"],
+              "headline-sm": ["Geist"],
+              "code-sm": ["JetBrains Mono"],
+              "headline-xl-mobile": ["Geist"],
+              "headline-lg": ["Geist"],
+              "headline-md": ["Geist"],
+              "headline-lg-mobile": ["Geist"],
+              "code-md": ["JetBrains Mono"],
+              "label-md": ["JetBrains Mono"],
+              "headline-xl": ["Geist"],
+              "body-sm": ["Inter"],
+            },
+            fontSize: {
+              "body-md": [
+                "15px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.005em",
+                  fontWeight: "400",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "400",
+                },
+              ],
+              "label-sm": [
+                "10px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.08em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-sm": [
+                "20px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "500",
+                },
+              ],
+              "code-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+              "headline-xl-mobile": [
+                "36px",
+                {
+                  lineHeight: "44px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.025em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "code-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-xl": [
+                "56px",
+                {
+                  lineHeight: "64px",
+                  letterSpacing: "-0.03em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"
+  >
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+    >
+      <div
+        class="h-16 w-full mx-auto px-6 lg:px-12 flex items-center justify-between gap-gutter"
+      >
+        <div class="flex items-center gap-space-sm">
+          <img
+            alt="GB Monogram Logo"
+            class="h-8 w-auto object-contain"
+            src="https://lh3.googleusercontent.com/aida/ALJJyrCXqywOmS06cSUoC-qrqCbLRVHrtRp2GqHxw-YzBpYrej0iZJtWbSqSZ605Yg-2Nt-ipdHaTkTFyR5pGKPwjAvFX64bnA8q2SF1W0FSgVI5eHTiFdxbN0mpLdPzNVDSDJMWlL72PBL2VTzCqhe6h7SRyfz3lVMUWkBUPGNj2_aBA2EeZ2fXpRA_Zh7E-DRsEOf02KjAt9M31vy_yeEe_-L9YgKJ6JArht30CGDn_OuF"
+          /><a
+            class="flex items-center gap-space-xs group"
+            data-path="portfolio-overview"
+            href="#"
+            ><span
+              class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+              >Ghaith Ben Ali</span
+            ><span
+              class="hidden xl:inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm border border-outline-variant/30"
+              >Senior Software Engineer</span
+            ></a
+          >
+        </div>
+        <nav
+          class="hidden lg:flex items-center gap-gutter"
+          data-active-classes="text-primary font-headline-sm"
+        >
+          <a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="about"
+            href="#about"
+            >About</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="experience"
+            href="#experience"
+            >Experience</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="skills"
+            href="#skills"
+            >Skills</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="projects"
+            href="#projects"
+            >Projects</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="architecture"
+            href="#architecture"
+            >Architecture</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="education"
+            href="#education"
+            >Education</a
+          ><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            data-path="contact"
+            href="#contact"
+            >Contact</a
+          >
+        </nav>
+        <div class="flex items-center gap-space-sm">
+          <a
+            class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant/60 font-label-md text-label-md hover:border-secondary hover:text-secondary hover:shadow-[0_0_12px_rgba(76,215,246,0.25)] transition-all"
+            href="#download-cv"
+            ><span class="material-symbols-outlined text-[16px]">download</span
+            ><span class="hidden sm:inline">Download CV</span></a
+          ><a
+            class="p-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors flex items-center justify-center border border-outline-variant/40"
+            href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="LinkedIn Profile"
+            ><span class="material-symbols-outlined text-[18px]"
+              >open_in_new</span
+            ></a
+          >
+          <div
+            class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >person</span
+            >
+          </div>
+          <button
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            class="lg:hidden flex w-9 h-9 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant/40 items-center justify-center"
+            id="mobile-menu-button"
+            type="button"
+          >
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav
+      class="lg:hidden fixed top-16 left-0 right-0 z-40 hidden bg-surface-container-lowest/95 border-b border-outline-variant/30 px-4 py-3 backdrop-blur-md"
+      id="mobile-menu"
+    >
+      <div class="grid grid-cols-2 gap-2">
+        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#about">About</a>
+        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#experience">Experience</a>
+        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#skills">Skills</a>
+        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#projects">Projects</a>
+        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#architecture">Architecture</a>
+        <a class="rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#education">Education</a>
+        <a class="col-span-2 rounded-lg px-3 py-3 bg-surface-container text-on-surface-variant hover:text-secondary" href="#contact">Contact</a>
+      </div>
+    </nav>
+    <main class="w-full pt-16 bg-surface min-h-[calc(100vh-140px)]">
+      <div
+        class="flex flex-col w-full text-on-surface relative selection:bg-primary-container selection:text-on-primary-container"
+      >
+        <!-- Ambient Micro-Grid & Shader Canvas -->
+        <div
+          class="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-30"
+        >
+          <div
+            class="absolute inset-0 bg-[radial-gradient(#4cd7f6_1px,transparent_1px)] [background-size:32px_32px] opacity-25"
+          ></div>
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[700px] bg-primary/10 blur-[140px] rounded-full"
+          ></div>
+        </div>
+        <!-- ========================================================================= -->
+        <!-- 1. HERO SECTION                                                          -->
+        <!-- ========================================================================= -->
+        <section
+          class="relative z-10 w-full mx-auto px-6 lg:px-12 pt-12 pb-24 md:py-24"
+        >
+          <!-- WebGL Background Shader Injection (Asset Pipeline) -->
+          <!-- STITCH_SHADER_START:ANIMATION_2 class="absolute inset-0 w-full h-[850px] pointer-events-none opacity-40" -->
+          <div
+            class="absolute inset-0 w-full h-[850px] pointer-events-none opacity-40"
+            style="display: block"
+          >
+            <canvas
+              id="shader-canvas-ANIMATION_2"
+              style="display: block; width: 100%; height: 100%"
+              width="1280"
+              height="850"
+            ></canvas>
+            <script>
+              (function () {
+                const canvas = document.getElementById(
+                  "shader-canvas-ANIMATION_2",
+                );
+
+                // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+                // This fires on initial layout and whenever the element is resized.
+                function syncSize() {
+                  const w = canvas.clientWidth || 1280;
+                  const h = canvas.clientHeight || 720;
+                  if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                  }
+                }
+                if (typeof ResizeObserver !== "undefined") {
+                  new ResizeObserver(syncSize).observe(canvas);
+                }
+                syncSize();
+
+                const gl =
+                  canvas.getContext("webgl") ||
+                  canvas.getContext("experimental-webgl");
+                if (!gl) return;
+                const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+                const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+// Subtle technical grid & glowing distributed nodes shader
+float hash(vec2 p) {
+    p = fract(p * vec2(234.34, 435.345));
+    p += dot(p, p + 34.23);
+    return fract(p.x * p.y);
+}
+
+void main() {
+    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+    vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
+    
+    // Deep obsidian background base
+    vec3 color = vec3(0.035, 0.055, 0.098); // #090e19
+    
+    // Very faint technical dot grid
+    vec2 grid = fract(p * 18.0) - 0.5;
+    float d = length(grid);
+    float dots = smoothstep(0.04, 0.01, d) * 0.08;
+    color += vec3(0.18, 0.35, 0.7) * dots;
+    
+    // Floating dynamic energy lines representing distributed event streams
+    float t = u_time * 0.3;
+    float wave1 = sin(p.x * 2.8 + t + sin(p.y * 3.0 + t * 0.5)) * 0.15;
+    float dist1 = abs(p.y - wave1 - 0.1);
+    float glow1 = 0.012 / (dist1 + 0.04);
+    color += vec3(0.15, 0.45, 0.95) * glow1 * 0.6;
+    
+    float wave2 = cos(p.x * 3.5 - t * 0.8 + cos(p.y * 2.2)) * 0.2;
+    float dist2 = abs(p.y + wave2 + 0.18);
+    float glow2 = 0.008 / (dist2 + 0.05);
+    color += vec3(0.05, 0.75, 0.85) * glow2 * 0.45;
+    
+    // Subtle radial dark vignette
+    float vignette = 1.0 - length(st - 0.5) * 0.85;
+    color *= clamp(vignette, 0.2, 1.0);
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+                function cs(type, src) {
+                  const s = gl.createShader(type);
+                  gl.shaderSource(s, src);
+                  gl.compileShader(s);
+                  return s;
+                }
+                const prog = gl.createProgram();
+                gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+                gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+                gl.linkProgram(prog);
+                gl.useProgram(prog);
+                const buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.bufferData(
+                  gl.ARRAY_BUFFER,
+                  new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+                  gl.STATIC_DRAW,
+                );
+                const pos = gl.getAttribLocation(prog, "a_position");
+                gl.enableVertexAttribArray(pos);
+                gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+                const uTime = gl.getUniformLocation(prog, "u_time");
+                const uRes = gl.getUniformLocation(prog, "u_resolution");
+                const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+                // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+                // Shaders that need normalized coords should use: u_mouse / u_resolution.
+                let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+                window.addEventListener("mousemove", (event) => {
+                  const rect = canvas.getBoundingClientRect();
+                  if (rect.width && rect.height) {
+                    const nx = (event.clientX - rect.left) / rect.width;
+                    const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+                    mouse.x = nx * canvas.width;
+                    mouse.y = ny * canvas.height;
+                  }
+                });
+
+                function render(t) {
+                  if (typeof ResizeObserver === "undefined") syncSize();
+                  gl.viewport(0, 0, canvas.width, canvas.height);
+                  if (uTime) gl.uniform1f(uTime, t * 0.001);
+                  if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+                  if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+                  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                  requestAnimationFrame(render);
+                }
+                render(0);
+              })();
+            </script>
+          </div>
+          <!-- STITCH_SHADER_END:ANIMATION_2 -->
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10"
+          >
+            <!-- Left Column: Bio & Core Positioning -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-6">
+              <!-- Hello & Availability Badges -->
+              <div class="flex flex-wrap items-center gap-3">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container-high border-0 shadow-sm"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]"
+                  ></span>
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-medium"
+                    >Hello, I'm</span
+                  >
+                </div>
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container-low shadow-sm"
+                >
+                  <span class="relative flex h-2 w-2">
+                    <span
+                      class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"
+                    ></span>
+                    <span
+                      class="relative inline-flex rounded-full h-2 w-2 bg-secondary"
+                    ></span>
+                  </span>
+                  <span
+                    class="font-label-sm text-label-sm text-on-surface-variant"
+                    >Open to High-Impact Opportunities &amp; Architectural
+                    Discussions</span
+                  >
+                </div>
+              </div>
+              <!-- Name & Professional Title -->
+              <div class="flex flex-col gap-2">
+                <h1
+                  class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold"
+                >
+                  Ghaith Ben Ali
+                </h1>
+                <p
+                  class="font-headline-sm text-headline-sm text-primary font-medium tracking-normal"
+                >
+                  Senior Software Engineer
+                </p>
+              </div>
+              <!-- Core Architectural Motto & Narrative -->
+              <div class="flex flex-col gap-4">
+                <div
+                  class="font-headline-md text-headline-md text-on-surface font-normal leading-snug"
+                >
+                  Engineering scalable systems. <br />
+                  <span class="text-on-surface-variant"
+                    >Building intelligent solutions.</span
+                  >
+                </div>
+                <p
+                  class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed"
+                >
+                  Senior Software Engineer with 5+ years of experience designing
+                  and building scalable backend systems, distributed
+                  architectures, APIs, and full-stack applications. Passionate
+                  about engineering reliable solutions, connecting complex
+                  systems, and integrating AI into real-world applications.
+                </p>
+              </div>
+              <!-- Location Badge -->
+              <div
+                class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md"
+              >
+                <span
+                  class="material-symbols-outlined text-secondary text-[18px]"
+                  >location_on</span
+                >
+                <span>Monastir, Tunisia</span>
+                <span class="mx-2 text-outline-variant">•</span>
+                <span class="font-code-sm text-code-sm text-outline"
+                  >UTC+01:00 (CET)</span
+                >
+              </div>
+              <!-- Call to Actions -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container font-body-md text-body-md font-medium hover:bg-secondary transition-all shadow-[0_0_24px_-4px_rgba(77,142,255,0.4)]"
+                  href="#projects"
+                >
+                  <span>Explore My Work</span>
+                  <span class="material-symbols-outlined text-[18px]"
+                    >arrow_forward</span
+                  >
+                </a>
+                <a
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-bright transition-all shadow-sm"
+                  href="#download-cv"
+                >
+                  <span
+                    class="material-symbols-outlined text-[18px] text-secondary"
+                    >download</span
+                  >
+                  <span>Download My CV</span>
+                </a>
+                <a
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-all shadow-sm"
+                  href="#contact"
+                >
+                  <span>Let's Talk</span>
+                </a>
+              </div>
+              <!-- Direct Social Access Links -->
+              <div
+                class="flex items-center gap-6 pt-4 text-on-surface-variant font-label-md text-label-md"
+              >
+                <a
+                  class="flex items-center gap-1.5 hover:text-secondary transition-colors"
+                  href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >link</span
+                  >
+                  <span>LinkedIn Profile</span>
+                </a>
+                <span class="text-outline-variant">•</span>
+                <a
+                  class="flex items-center gap-1.5 hover:text-secondary transition-colors"
+                  href="mailto:ghaithbenali@proton.me"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >mail</span
+                  >
+                  <span>ghaithbenali@proton.me</span>
+                </a>
+              </div>
+            </div>
+            <!-- Right Column: Interactive Distributed System & AI Visual Topology -->
+            <div
+              class="lg:col-span-5 relative w-full flex items-center justify-center"
+            >
+              <!-- Visual Backdrop Frame -->
+              <div
+                class="w-full rounded-xl bg-surface-container-low p-6 lg:p-8 relative shadow-2xl overflow-hidden backdrop-blur-xl"
+              >
+                <!-- Node Topology Header & Telemetry Status -->
+                <div class="flex items-center justify-between pb-6 mb-6">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-9 h-9 rounded bg-surface-container-high flex items-center justify-center text-secondary font-label-md text-label-md font-bold shadow-sm"
+                    >
+                      GB
+                    </div>
+                    <div class="flex flex-col">
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+                        >Cluster Topology</span
+                      >
+                      <span class="font-code-sm text-code-sm text-primary"
+                        >sys://cluster.v5.production</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high shadow-sm"
+                  >
+                    <span
+                      class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]"
+                    ></span>
+                    <span
+                      class="font-label-sm text-label-sm text-secondary font-medium"
+                      >99.99% OK</span
+                    >
+                  </div>
+                </div>
+                <!-- Abstract Topology Graph Visualization (SVG) -->
+                <div
+                  class="relative w-full h-[320px] flex items-center justify-center"
+                >
+                  <!-- Structural Connecting Lines -->
+                  <svg
+                    class="absolute inset-0 w-full h-full text-outline-variant/40"
+                    fill="none"
+                    preserveAspectRatio="xMidYMid meet"
+                    viewBox="0 0 400 320"
+                  >
+                    <!-- Paths linking nodes -->
+                    <path
+                      d="M 200 45 L 80 135"
+                      stroke="currentColor"
+                      stroke-dasharray="3 3"
+                      stroke-width="1.5"
+                    ></path>
+                    <path
+                      d="M 200 45 L 320 135"
+                      stroke="currentColor"
+                      stroke-dasharray="3 3"
+                      stroke-width="1.5"
+                    ></path>
+                    <path
+                      d="M 80 175 L 80 245"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    ></path>
+                    <path
+                      d="M 320 175 L 320 245"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    ></path>
+                    <path
+                      d="M 80 155 L 320 155"
+                      opacity="0.3"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    ></path>
+                    <path
+                      d="M 80 265 L 200 270"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    ></path>
+                    <path
+                      d="M 320 265 L 200 270"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    ></path>
+                    <!-- Pulsing active data packet along central hub -->
+                    <circle cx="200" cy="155" fill="#4cd7f6" r="4">
+                      <animate
+                        attributeName="opacity"
+                        dur="2s"
+                        repeatCount="indefinite"
+                        values="0.2;1;0.2"
+                      ></animate>
+                    </circle>
+                  </svg>
+                  <!-- Node 1: API Gateway (Top Center) -->
+                  <div
+                    class="absolute top-2 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
+                  >
+                    <div
+                      class="px-3.5 py-2 rounded bg-surface-container-high shadow-lg flex items-center gap-2 group hover:bg-surface-bright transition-all"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >hub</span
+                      >
+                      <span
+                        class="font-label-sm text-label-sm text-on-surface font-medium"
+                        >API Gateway (NestJS/Laravel)</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Node 2: Event Stream / Broker (Mid Left) -->
+                  <div
+                    class="absolute top-[125px] left-2 z-20 flex flex-col items-start"
+                  >
+                    <div
+                      class="px-3 py-2 rounded bg-surface-container shadow-md flex items-center gap-2 group"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-secondary"
+                        >alt_route</span
+                      >
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-sm text-label-sm text-on-surface"
+                          >Message Broker</span
+                        >
+                        <span
+                          class="font-code-sm text-code-sm text-on-surface-variant"
+                          >Queue Worker</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Node 3: MCP Agent Service (Mid Right) -->
+                  <div
+                    class="absolute top-[125px] right-2 z-20 flex flex-col items-end"
+                  >
+                    <div
+                      class="px-3 py-2 rounded bg-surface-container-high shadow-md flex items-center gap-2 group"
+                    >
+                      <div class="flex flex-col text-right">
+                        <span
+                          class="font-label-sm text-label-sm text-secondary font-medium"
+                          >MCP Service</span
+                        >
+                        <span
+                          class="font-code-sm text-code-sm text-on-surface-variant"
+                          >Model Context</span
+                        >
+                      </div>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-secondary"
+                        >psychology</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Node 4: Elasticsearch Cluster (Bottom Left) -->
+                  <div
+                    class="absolute bottom-6 left-2 z-20 flex flex-col items-start"
+                  >
+                    <div
+                      class="px-3 py-2 rounded bg-surface-container shadow-md flex items-center gap-2"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >database</span
+                      >
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-sm text-label-sm text-on-surface"
+                          >Elasticsearch</span
+                        >
+                        <span class="font-code-sm text-code-sm text-outline"
+                          >Sync Pipelines</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Node 5: Ollama Llama 3.1 (Bottom Right) -->
+                  <div
+                    class="absolute bottom-6 right-2 z-20 flex flex-col items-end"
+                  >
+                    <div
+                      class="px-3 py-2 rounded bg-surface-container shadow-md flex items-center gap-2"
+                    >
+                      <div class="flex flex-col text-right">
+                        <span
+                          class="font-label-sm text-label-sm text-on-surface"
+                          >Ollama LLM</span
+                        >
+                        <span class="font-code-sm text-code-sm text-outline"
+                          >Llama 3.1 Runtime</span
+                        >
+                      </div>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >neurology</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Central Node: Core Integration Hub -->
+                  <div
+                    class="w-14 h-14 rounded-full bg-surface-container-highest shadow-[0_0_24px_rgba(76,215,246,0.3)] flex items-center justify-center relative z-10"
+                  >
+                    <span
+                      class="material-symbols-outlined text-secondary text-[24px]"
+                      >sync_alt</span
+                    >
+                  </div>
+                </div>
+                <!-- Bottom Telemetry Badges Strip -->
+                <div
+                  class="grid grid-cols-3 gap-2 pt-4 bg-surface-container-lowest/80 rounded p-3 shadow-inner"
+                >
+                  <div class="flex flex-col items-center">
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >LATENCY</span
+                    >
+                    <span
+                      class="font-label-md text-label-md text-secondary font-semibold"
+                      >&lt;12ms avg</span
+                    >
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >EVENT BUS</span
+                    >
+                    <span
+                      class="font-label-md text-label-md text-primary font-semibold"
+                      >Async Ack</span
+                    >
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <span class="font-code-sm text-code-sm text-outline"
+                      >NODE ID</span
+                    >
+                    <span
+                      class="font-label-md text-label-md text-on-surface font-semibold"
+                      >GB / 0x01</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 2. ABOUT ME ("Beyond Writing Code")                                      -->
+        <!-- ========================================================================= -->
+        <section
+          class="relative z-10 w-full bg-surface-container-lowest py-24"
+          id="about"
+        >
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-6"
+            >
+              <div class="flex flex-col gap-2">
+                <div
+                  class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+                >
+                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  <span>Profile Context</span>
+                </div>
+                <h2
+                  class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+                >
+                  Beyond Writing Code
+                </h2>
+              </div>
+              <p
+                class="font-body-md text-body-md text-on-surface-variant max-w-md"
+              >
+                A perspective rooted in systems-level engineering, continuous
+                reliability, and the end-to-end lifecycle of enterprise
+                software.
+              </p>
+            </div>
+            <!-- Main Layout: Verbatim Narrative & Structural Highlights -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Left: Verbatim Engineering Narrative Card -->
+              <div
+                class="lg:col-span-7 bg-surface-container-low rounded-xl p-8 lg:p-10 shadow-xl flex flex-col gap-6"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-secondary text-[24px]"
+                    >terminal</span
+                  >
+                  <span
+                    class="font-code-sm text-code-sm text-outline font-medium"
+                    >engineering_profile.md</span
+                  >
+                </div>
+                <div
+                  class="space-y-4 font-body-lg text-body-lg text-on-surface-variant leading-relaxed"
+                >
+                  <p>
+                    I'm a Senior Software Engineer with over 5 years of
+                    experience designing, developing, and maintaining scalable
+                    backend systems, APIs, and full-stack applications.
+                  </p>
+                  <p>
+                    My expertise spans Laravel, NestJS, Node.js, and TypeScript,
+                    with hands-on experience in event-driven architecture,
+                    distributed processing, message broker design, and
+                    third-party integrations.
+                  </p>
+                  <p>
+                    At Quicktext, I contribute to platform and integration
+                    engineering, working on MCP-based services, Elasticsearch
+                    synchronization pipelines, CRM integrations, and the Meta
+                    WhatsApp Business API.
+                  </p>
+                  <p>
+                    I enjoy solving complex engineering problems, designing
+                    reliable architectures, and transforming business
+                    requirements into maintainable software solutions.
+                  </p>
+                </div>
+                <!-- Signature Footer Line inside Card -->
+                <div
+                  class="pt-4 flex items-center justify-between font-code-sm text-code-sm text-outline"
+                >
+                  <span>ENGINEERING PHILOSOPHY</span>
+                  <span class="text-secondary"
+                    >Precision • Modularity • Scalability</span
+                  >
+                </div>
+              </div>
+              <!-- Right: 4 Professional Highlights Cards (No Fabricated Metrics) -->
+              <div
+                class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4"
+              >
+                <!-- Card 1 -->
+                <div
+                  class="bg-surface-container p-6 rounded-lg shadow-sm flex items-start gap-4"
+                >
+                  <div
+                    class="w-10 h-10 rounded bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >schedule</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                    >
+                      5+ Years Experience
+                    </div>
+                    <p
+                      class="font-body-sm text-body-sm text-on-surface-variant"
+                    >
+                      Proven industry tenure designing and deploying
+                      production-grade systems across full lifecycle
+                      development.
+                    </p>
+                  </div>
+                </div>
+                <!-- Card 2 -->
+                <div
+                  class="bg-surface-container p-6 rounded-lg shadow-sm flex items-start gap-4"
+                >
+                  <div
+                    class="w-10 h-10 rounded bg-surface-container-high flex-shrink-0 flex items-center justify-center text-secondary"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >alt_route</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                    >
+                      Backend &amp; Distributed Systems
+                    </div>
+                    <p
+                      class="font-body-sm text-body-sm text-on-surface-variant"
+                    >
+                      Message queues, event brokers, asynchronous workers, and
+                      transactional data pipelines.
+                    </p>
+                  </div>
+                </div>
+                <!-- Card 3 -->
+                <div
+                  class="bg-surface-container p-6 rounded-lg shadow-sm flex items-start gap-4"
+                >
+                  <div
+                    class="w-10 h-10 rounded bg-surface-container-high flex-shrink-0 flex items-center justify-center text-tertiary"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >smart_toy</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                    >
+                      AI &amp; System Integrations
+                    </div>
+                    <p
+                      class="font-body-sm text-body-sm text-on-surface-variant"
+                    >
+                      Model Context Protocol (MCP), LLM runtime orchestration,
+                      CRM architectures, and Meta APIs.
+                    </p>
+                  </div>
+                </div>
+                <!-- Card 4 -->
+                <div
+                  class="bg-surface-container p-6 rounded-lg shadow-sm flex items-start gap-4"
+                >
+                  <div
+                    class="w-10 h-10 rounded bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary-fixed"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >layers</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div
+                      class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                    >
+                      Full-Stack Engineering
+                    </div>
+                    <p
+                      class="font-body-sm text-body-sm text-on-surface-variant"
+                    >
+                      Robust typed APIs paired seamlessly with modern Vue,
+                      React, and TypeScript frontends.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 3. ARCHITECTURE & ENGINEERING SECTION                                    -->
+        <!-- ========================================================================= -->
+        <section class="relative z-10 w-full py-24" id="architecture">
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Title & Subtitle -->
+            <div class="flex flex-col gap-3">
+              <div
+                class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+              >
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>Systems Architecture</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+              >
+                Engineering Beyond the Interface
+              </h2>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+              >
+                I focus on building the systems behind reliable digital
+                products.
+              </p>
+            </div>
+            <!-- 4 Architectural Focus Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div
+                  class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-secondary"
+                >
+                  <span class="material-symbols-outlined text-[22px]">lan</span>
+                </div>
+                <h3
+                  class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                >
+                  Distributed Systems
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Asynchronous workflows, message broker platforms, event-driven
+                  processing, synchronization mechanisms, and reliable
+                  background jobs.
+                </p>
+              </div>
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div
+                  class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >model_training</span
+                  >
+                </div>
+                <h3
+                  class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                >
+                  AI Integrations
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Connecting AI agents with real application data through Model
+                  Context Protocol (MCP), structured retrieval, and contextual
+                  system interactions.
+                </p>
+              </div>
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div
+                  class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-tertiary"
+                >
+                  <span class="material-symbols-outlined text-[22px]">api</span>
+                </div>
+                <h3
+                  class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                >
+                  API &amp; Platform Engineering
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Modular backend services, REST APIs, third-party integrations,
+                  and maintainable platform architectures designed for business
+                  adaptability.
+                </p>
+              </div>
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div
+                  class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary-fixed"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >security</span
+                  >
+                </div>
+                <h3
+                  class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                >
+                  Reliability &amp; DevSecOps
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Secure API design, monitoring, logging, automated deployments,
+                  retry mechanisms, and automated conflict resolution under
+                  load.
+                </p>
+              </div>
+            </div>
+            <!-- Illustrated Architectural Workflow Diagrams -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Workflow 1: Asynchronous Event & Synchronization Engine -->
+              <div
+                class="bg-surface-container-low rounded-xl p-8 shadow-md flex flex-col gap-6"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-secondary text-[20px]"
+                      >sync</span
+                    >
+                    <span
+                      class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                      >Event-Driven Sync Workflow</span
+                    >
+                  </div>
+                  <span
+                    class="font-label-sm text-label-sm text-outline uppercase"
+                    >Pipeline 01</span
+                  >
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Decoupled transactional ingestion guaranteeing zero request
+                  blocking and fault-tolerant Elasticsearch synchronization.
+                </p>
+                <!-- SVG Workflow Diagram 1 -->
+                <div
+                  class="w-full bg-surface-container-lowest rounded-lg p-5 flex flex-col items-center"
+                >
+                  <svg
+                    class="w-full h-44 text-on-surface"
+                    fill="none"
+                    viewBox="0 0 520 120"
+                  >
+                    <!-- Flow sequence connections -->
+                    <path
+                      d="M 95 60 L 135 60"
+                      stroke="#424754"
+                      stroke-dasharray="3 3"
+                      stroke-width="2"
+                    ></path>
+                    <polygon
+                      fill="#424754"
+                      points="135,57 141,60 135,63"
+                    ></polygon>
+                    <path
+                      d="M 225 60 L 265 60"
+                      stroke="#424754"
+                      stroke-width="2"
+                    ></path>
+                    <polygon
+                      fill="#424754"
+                      points="265,57 271,60 265,63"
+                    ></polygon>
+                    <path
+                      d="M 355 60 L 395 60"
+                      stroke="#424754"
+                      stroke-width="2"
+                    ></path>
+                    <polygon
+                      fill="#424754"
+                      points="395,57 401,60 395,63"
+                    ></polygon>
+                    <!-- Box 1 -->
+                    <rect
+                      fill="#191f2f"
+                      height="56"
+                      rx="4"
+                      width="90"
+                      x="5"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#dde2f8"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="500"
+                      text-anchor="middle"
+                      x="50"
+                      y="55"
+                    >
+                      CRM / Apps
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="50"
+                      y="70"
+                    >
+                      REST Webhook
+                    </text>
+                    <!-- Box 2 -->
+                    <rect
+                      fill="#191f2f"
+                      height="56"
+                      rx="4"
+                      width="85"
+                      x="140"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#adc6ff"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="500"
+                      text-anchor="middle"
+                      x="182"
+                      y="55"
+                    >
+                      API Layer
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="182"
+                      y="70"
+                    >
+                      NestJS / PHP
+                    </text>
+                    <!-- Box 3 -->
+                    <rect
+                      fill="#242a3a"
+                      height="56"
+                      rx="4"
+                      width="85"
+                      x="270"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#4cd7f6"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="600"
+                      text-anchor="middle"
+                      x="312"
+                      y="55"
+                    >
+                      Message Bus
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="312"
+                      y="70"
+                    >
+                      RabbitMQ / Redis
+                    </text>
+                    <!-- Box 4 -->
+                    <rect
+                      fill="#191f2f"
+                      height="56"
+                      rx="4"
+                      width="115"
+                      x="400"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#dde2f8"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="500"
+                      text-anchor="middle"
+                      x="457"
+                      y="55"
+                    >
+                      Elasticsearch
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="457"
+                      y="70"
+                    >
+                      Sync &amp; Retries
+                    </text>
+                  </svg>
+                  <div
+                    class="w-full flex items-center justify-between text-outline font-code-sm text-code-sm pt-2"
+                  >
+                    <span>INPUT: Webhook Payloads</span>
+                    <span>GUARANTEE: At-Least-Once Delivery</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Workflow 2: Model Context Protocol (MCP) AI Execution Pipeline -->
+              <div
+                class="bg-surface-container-low rounded-xl p-8 shadow-md flex flex-col gap-6"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-primary text-[20px]"
+                      >psychology</span
+                    >
+                    <span
+                      class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                      >MCP Retrieval Architecture</span
+                    >
+                  </div>
+                  <span
+                    class="font-label-sm text-label-sm text-outline uppercase"
+                    >Pipeline 02</span
+                  >
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Augmenting autonomous LLM decision loops with contextual
+                  enterprise data through strictly validated schema protocols.
+                </p>
+                <!-- SVG Workflow Diagram 2 -->
+                <div
+                  class="w-full bg-surface-container-lowest rounded-lg p-5 flex flex-col items-center"
+                >
+                  <svg
+                    class="w-full h-44 text-on-surface"
+                    fill="none"
+                    viewBox="0 0 520 120"
+                  >
+                    <!-- Flow sequence connections -->
+                    <path
+                      d="M 95 60 L 135 60"
+                      stroke="#4cd7f6"
+                      stroke-width="2"
+                    ></path>
+                    <polygon
+                      fill="#4cd7f6"
+                      points="135,57 141,60 135,63"
+                    ></polygon>
+                    <path
+                      d="M 235 60 L 275 60"
+                      stroke="#4cd7f6"
+                      stroke-width="2"
+                    ></path>
+                    <polygon
+                      fill="#4cd7f6"
+                      points="275,57 281,60 275,63"
+                    ></polygon>
+                    <path
+                      d="M 375 60 L 415 60"
+                      stroke="#4cd7f6"
+                      stroke-dasharray="3 3"
+                      stroke-width="2"
+                    ></path>
+                    <polygon
+                      fill="#4cd7f6"
+                      points="415,57 421,60 415,63"
+                    ></polygon>
+                    <!-- Box 1 -->
+                    <rect
+                      fill="#191f2f"
+                      height="56"
+                      rx="4"
+                      width="90"
+                      x="5"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#dde2f8"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="500"
+                      text-anchor="middle"
+                      x="50"
+                      y="55"
+                    >
+                      AI Agent
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="50"
+                      y="70"
+                    >
+                      Context Request
+                    </text>
+                    <!-- Box 2 -->
+                    <rect
+                      fill="#242a3a"
+                      height="56"
+                      rx="4"
+                      width="95"
+                      x="140"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#4cd7f6"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="600"
+                      text-anchor="middle"
+                      x="187"
+                      y="55"
+                    >
+                      MCP Service
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="187"
+                      y="70"
+                    >
+                      Protocol Adapter
+                    </text>
+                    <!-- Box 3 -->
+                    <rect
+                      fill="#191f2f"
+                      height="56"
+                      rx="4"
+                      width="95"
+                      x="280"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#adc6ff"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="500"
+                      text-anchor="middle"
+                      x="327"
+                      y="55"
+                    >
+                      Structured Query
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="327"
+                      y="70"
+                    >
+                      Data Extraction
+                    </text>
+                    <!-- Box 4 -->
+                    <rect
+                      fill="#191f2f"
+                      height="56"
+                      rx="4"
+                      width="95"
+                      x="420"
+                      y="32"
+                    ></rect>
+                    <text
+                      fill="#dde2f8"
+                      font-family="Geist"
+                      font-size="11"
+                      font-weight="500"
+                      text-anchor="middle"
+                      x="467"
+                      y="55"
+                    >
+                      Core Services
+                    </text>
+                    <text
+                      fill="#8c909f"
+                      font-family="JetBrains Mono"
+                      font-size="9"
+                      text-anchor="middle"
+                      x="467"
+                      y="70"
+                    >
+                      DB / APIs / Auth
+                    </text>
+                  </svg>
+                  <div
+                    class="w-full flex items-center justify-between text-outline font-code-sm text-code-sm pt-2"
+                  >
+                    <span>FRAMEWORK: Model Context Protocol</span>
+                    <span>RESPONSE: Typed JSON Context</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Architectural Disclaimer Note -->
+            <div class="flex items-center justify-center">
+              <p class="font-code-sm text-code-sm text-outline text-center">
+                * Illustrative architectural workflows based on production
+                engineering principles.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 4. PROFESSIONAL EXPERIENCE                                               -->
+        <!-- ========================================================================= -->
+        <section
+          class="relative z-10 w-full bg-surface-container-lowest py-24"
+          id="experience"
+        >
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Header -->
+            <div class="flex flex-col gap-2">
+              <div
+                class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+              >
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>Career Trajectory</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+              >
+                Professional Experience
+              </h2>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+              >
+                Track record of designing, building, and delivering
+                mission-critical backend and full-stack software.
+              </p>
+            </div>
+            <!-- Vertical Timeline Component -->
+            <div class="relative flex flex-col gap-12">
+              <!-- Continuous Hairline Indicator running down timeline -->
+              <div
+                class="absolute left-4 md:left-8 top-3 bottom-3 w-px bg-surface-container-highest"
+              ></div>
+              <!-- 1. Quicktext -->
+              <div class="relative flex items-start gap-6 md:gap-10">
+                <!-- Timeline Node Icon -->
+                <div
+                  class="relative z-10 w-8 md:w-16 h-8 md:h-16 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-md"
+                >
+                  <span
+                    class="material-symbols-outlined text-secondary text-[20px] md:text-[24px]"
+                    >corporate_fare</span
+                  >
+                </div>
+                <!-- Experience Content Card -->
+                <div
+                  class="w-full bg-surface-container-low rounded-xl p-6 md:p-8 shadow-lg flex flex-col gap-6"
+                >
+                  <div
+                    class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4"
+                  >
+                    <div class="flex flex-col">
+                      <span
+                        class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                        >Senior Software Engineer</span
+                      >
+                      <span
+                        class="font-body-md text-body-md text-primary font-medium"
+                        >Quicktext</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="px-3 py-1 rounded bg-surface-container-high text-secondary font-label-md text-label-md"
+                      >
+                        Jan 2025 – Present
+                      </span>
+                      <span
+                        class="hidden sm:inline-block px-2.5 py-1 rounded bg-secondary-container/20 text-secondary font-code-sm text-code-sm"
+                        >Current</span
+                      >
+                    </div>
+                  </div>
+                  <!-- Overview -->
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    Contributing to platform engineering and integrations using
+                    NestJS, Node.js, Laravel, and Next.js. Designing backend
+                    services, distributed processing workflows, AI-driven
+                    integrations, and scalable synchronization mechanisms.
+                  </p>
+                  <!-- Detailed Responsibilities -->
+                  <div class="flex flex-col gap-3">
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                      >Key Architectural Contributions</span
+                    >
+                    <ul
+                      class="space-y-2.5 font-body-md text-body-md text-on-surface-variant"
+                    >
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Designing and enhancing a message broker platform to
+                          manage asynchronous communication and event
+                          distribution across services.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Developing a Model Context Protocol (MCP) service to
+                          provide AI agents with structured data retrieval and
+                          contextual prompts.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Building automated workflows and distributed
+                          processing routines supported by background job
+                          queues.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Implementing Elasticsearch synchronization mechanisms
+                          with conflict resolution, data integrity verification,
+                          and retry systems.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Developing CRM integrations to synchronize customer
+                          and operational data across external and internal
+                          systems.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Integrating the Meta WhatsApp Business API with
+                          Embedded Signup flows for streamlined client
+                          onboarding.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Applying DevSecOps practices, automating build and
+                          deployment checks, and maintaining secure API
+                          boundaries.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                  <!-- Technology Chips -->
+                  <div class="flex flex-wrap gap-2 pt-2">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >NestJS</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Node.js</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Laravel</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Next.js</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >TypeScript</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Elasticsearch</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >MCP</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Meta WhatsApp Business API</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >CRM Integrations</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Message Brokers</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >DevSecOps</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- 2. Creative DMS -->
+              <div class="relative flex items-start gap-6 md:gap-10">
+                <div
+                  class="relative z-10 w-8 md:w-16 h-8 md:h-16 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-md"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary text-[20px] md:text-[24px]"
+                    >terminal</span
+                  >
+                </div>
+                <div
+                  class="w-full bg-surface-container-low rounded-xl p-6 md:p-8 shadow-lg flex flex-col gap-6"
+                >
+                  <div
+                    class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4"
+                  >
+                    <div class="flex flex-col">
+                      <span
+                        class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                        >Software Engineer</span
+                      >
+                      <span
+                        class="font-body-md text-body-md text-primary font-medium"
+                        >Creative DMS</span
+                      >
+                    </div>
+                    <span
+                      class="px-3 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-md text-label-md self-start md:self-auto"
+                    >
+                      May 2022 – Dec 2024
+                    </span>
+                  </div>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    Designed modular backend services and secure communication
+                    pipelines across high-traffic platforms.
+                  </p>
+                  <div class="flex flex-col gap-3">
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                      >Key Architectural Contributions</span
+                    >
+                    <ul
+                      class="space-y-2.5 font-body-md text-body-md text-on-surface-variant"
+                    >
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Developed modular backend services for
+                          authentication, push notifications, transactional
+                          emails, and SMS alerts.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Designed high-performance REST APIs supporting mobile
+                          and internal platform operations.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Implemented Laravel Queues for processing heavy
+                          datasets without impacting client request
+                          latency.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Built real-time web services synchronization routines
+                          and Discord API integrations for automated incident
+                          tracking.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Configured automated database backups, VPS
+                          infrastructure, and Supervisor process workers for
+                          high worker availability.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Provided code reviews and architectural mentorship to
+                          intermediate developers.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-2">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >PHP</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Laravel</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >REST APIs</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Laravel Queues</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Web Services</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Discord API</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Supervisor</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >VPS</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >MySQL</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Git</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- 3. GrayElement -->
+              <div class="relative flex items-start gap-6 md:gap-10">
+                <div
+                  class="relative z-10 w-8 md:w-16 h-8 md:h-16 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-md"
+                >
+                  <span
+                    class="material-symbols-outlined text-outline text-[20px] md:text-[24px]"
+                    >public</span
+                  >
+                </div>
+                <div
+                  class="w-full bg-surface-container-low rounded-xl p-6 md:p-8 shadow-lg flex flex-col gap-6"
+                >
+                  <div
+                    class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4"
+                  >
+                    <div class="flex flex-col">
+                      <span
+                        class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                        >Full Stack Developer</span
+                      >
+                      <span
+                        class="font-body-md text-body-md text-primary font-medium"
+                        >GrayElement – California, USA (Full-Time
+                        Freelance)</span
+                      >
+                    </div>
+                    <span
+                      class="px-3 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-md text-label-md self-start md:self-auto"
+                    >
+                      Mar 2021 – May 2022
+                    </span>
+                  </div>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    Delivered bespoke web applications utilizing Laravel and the
+                    MERN stack for high-growth client initiatives.
+                  </p>
+                  <div class="flex flex-col gap-3">
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                      >Key Architectural Contributions</span
+                    >
+                    <ul
+                      class="space-y-2.5 font-body-md text-body-md text-on-surface-variant"
+                    >
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Architected end-to-end full stack web platforms using
+                          Laravel and MERN (MongoDB, Express, React,
+                          Node.js).</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Engineered role-based access control (RBAC) and JWT
+                          security layers for administrative platforms.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Integrated real-time WebSockets, Socket.IO, and
+                          Pusher for live communication channels.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Leveraged Meta SDK for automated social interactions
+                          and customer acquisition funnels.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-1 flex-shrink-0"
+                          >check_circle</span
+                        >
+                        <span
+                          >Authored comprehensive unit tests with PHPUnit and
+                          established continuous integration (CI/CD)
+                          pipelines.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-2">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Laravel</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >React</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >MongoDB</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Node.js</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >JWT</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >RBAC</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >WebSockets</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Socket.IO</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Pusher</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >Meta SDK</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >PHPUnit</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                      >CI/CD</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 5. TECHNICAL SKILLS                                                      -->
+        <!-- ========================================================================= -->
+        <section class="relative z-10 w-full py-24" id="skills">
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Title -->
+            <div class="flex flex-col gap-2">
+              <div
+                class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+              >
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>Core Competencies</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+              >
+                Technical Skills &amp; Stack
+              </h2>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+              >
+                Classified by architectural domain. Clean, production-verified
+                competencies without subjective percentage gauges.
+              </p>
+            </div>
+            <!-- Structured Grid of 8 Technical Skill Domains -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Domain 1: Backend Development & APIs -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-secondary text-[22px]"
+                    >dns</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    Backend &amp; APIs
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >PHP</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Laravel</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Node.js</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >NestJS</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >REST API Design</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >JWT &amp; RBAC</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 2: Frontend Development -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-[22px]"
+                    >devices</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    Frontend
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >JavaScript</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >TypeScript</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >React</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Next.js</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Vue 3</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Blade</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 3: Architecture & Distributed Systems -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-secondary text-[22px]"
+                    >schema</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    Architecture
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Event-Driven Arch</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Message Brokers</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Asynchronous Jobs</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Laravel Queues</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Modular Systems</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 4: Search & Real-Time Systems -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-tertiary text-[22px]"
+                    >bolt</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    Search &amp; Real-Time
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Elasticsearch</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >WebSockets</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Socket.IO</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Pusher</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 5: Integrations & Communication -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-secondary text-[22px]"
+                    >forum</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    Integrations
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Meta WhatsApp API</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Meta SDK</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >CRM Connectors</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Twilio</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Nodemailer</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 6: AI & Emerging Technologies -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-[22px]"
+                    >smart_toy</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    AI &amp; Emerging Tech
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Model Context Protocol</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >AI Agent Integrations</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Ollama Llama 3.1</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Contextual Retrieval</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 7: DevOps & Cloud -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-secondary text-[22px]"
+                    >cloud_sync</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    DevOps &amp; Cloud
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Docker</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Kubernetes</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Bitbucket Pipelines</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Supervisor</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >VPS Deployment</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Git</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >AWS Fundamentals</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Azure Fundamentals</span
+                  >
+                </div>
+              </div>
+              <!-- Domain 8: Security & Quality -->
+              <div
+                class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col gap-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-tertiary text-[22px]"
+                    >verified_user</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >
+                    Security &amp; QA
+                  </h3>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >DevSecOps</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Snyk Auditing</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >PHPUnit Testing</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Automated Testing</span
+                  >
+                  <span
+                    class="px-3 py-1.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm"
+                    >Secure API Boundary</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 6. FEATURED PROJECTS                                                     -->
+        <!-- ========================================================================= -->
+        <section
+          class="relative z-10 w-full bg-surface-container-lowest py-24"
+          id="projects"
+        >
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Header -->
+            <div class="flex flex-col gap-2">
+              <div
+                class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+              >
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>Engineering Showcase</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+              >
+                Selected Engineering Projects
+              </h2>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+              >
+                Real-world solutions combining backend engineering, intelligent
+                systems, and scalable application architecture.
+              </p>
+            </div>
+            <!-- Featured Project 1: EVENTIFY -->
+            <div
+              class="w-full bg-surface-container-low rounded-xl overflow-hidden shadow-2xl flex flex-col lg:flex-row"
+            >
+              <!-- Left Side: Project Narrative & Technical Depth -->
+              <div
+                class="w-full lg:w-7/12 p-8 lg:p-12 flex flex-col justify-between gap-8"
+              >
+                <div class="flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm font-semibold"
+                    >
+                      FULL-STACK &amp; AI INTEGRATION
+                    </span>
+                    <span class="font-code-sm text-code-sm text-outline">
+                      Final-Year Engineering Project • EPI International
+                    </span>
+                  </div>
+                  <h3
+                    class="font-headline-lg text-headline-lg text-on-surface font-semibold"
+                  >
+                    EVENTIFY
+                  </h3>
+                  <p
+                    class="font-headline-sm text-headline-sm text-primary font-normal"
+                  >
+                    Event Management &amp; AI-Assisted Operations Platform
+                  </p>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                  >
+                    An enterprise-grade event operations platform architected
+                    around modular microservices, incorporating real-time
+                    telemetry, automated ticketing lifecycle, and an embedded
+                    autonomous AI advisory agent.
+                  </p>
+                  <!-- Key Features List -->
+                  <div class="flex flex-col gap-2.5 pt-2">
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                      >Architectural Highlights</span
+                    >
+                    <ul
+                      class="space-y-2 font-body-sm text-body-sm text-on-surface-variant"
+                    >
+                      <li class="flex items-start gap-2">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-0.5"
+                          >check</span
+                        >
+                        <span
+                          >Modular Laravel backend paired with a
+                          high-concurrency NestJS AI agent service running
+                          Ollama (Llama 3.1) and PostgreSQL.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-0.5"
+                          >check</span
+                        >
+                        <span
+                          >Parameterized SQL capacity analysis delivering
+                          heuristic room recommendations and real-time
+                          attendance forecasting.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-0.5"
+                          >check</span
+                        >
+                        <span
+                          >QR-code cryptographic ticket verification with
+                          low-latency check-in/out attendance workflows.</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-0.5"
+                          >check</span
+                        >
+                        <span
+                          >Vue 3 reactive interfaces with Pusher real-time live
+                          event telemetry and multi-channel notifications (SMTP
+                          + Twilio).</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <span
+                          class="material-symbols-outlined text-secondary text-[16px] mt-0.5"
+                          >check</span
+                        >
+                        <span
+                          >Containerized with Docker, orchestrated via
+                          Kubernetes, and secured through automated Snyk
+                          vulnerability auditing.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <!-- Technologies Employed -->
+                <div class="flex flex-wrap gap-2 pt-4">
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >Laravel</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >NestJS</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >Vue 3</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >PostgreSQL</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >Ollama (Llama 3.1)</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >Docker</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >Kubernetes</span
+                  >
+                  <span
+                    class="px-2 py-1 rounded bg-surface-container text-on-surface font-code-sm text-code-sm"
+                    >Pusher</span
+                  >
+                </div>
+              </div>
+              <!-- Right Side: Realistic Conceptual UI Mockup Dashboard Panel -->
+              <div
+                class="w-full lg:w-5/12 bg-surface-container p-6 lg:p-8 flex flex-col justify-between gap-6"
+              >
+                <!-- Mock Window Control Header -->
+                <div class="flex items-center justify-between pb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-error/70"></span>
+                    <span
+                      class="w-3 h-3 rounded-full bg-secondary-container/70"
+                    ></span>
+                    <span class="w-3 h-3 rounded-full bg-secondary/70"></span>
+                    <span class="ml-2 font-code-sm text-code-sm text-outline"
+                      >eventify-ops-cluster</span
+                    >
+                  </div>
+                  <span class="font-label-sm text-label-sm text-secondary"
+                    >LIVE AGENT READY</span
+                  >
+                </div>
+                <!-- Mock UI Dashboard Elements -->
+                <div class="space-y-4">
+                  <!-- Real-Time Capacity Telemetry Card -->
+                  <div
+                    class="bg-surface-container-low p-4 rounded-lg shadow-sm flex flex-col gap-2"
+                  >
+                    <div
+                      class="flex items-center justify-between text-body-sm font-body-sm text-on-surface"
+                    >
+                      <span class="font-medium"
+                        >Auditorium Hall A Utilization</span
+                      >
+                      <span class="font-code-sm text-code-sm text-secondary"
+                        >87.4%</span
+                      >
+                    </div>
+                    <div
+                      class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-secondary h-full rounded-full w-[87%]"
+                      ></div>
+                    </div>
+                    <div
+                      class="flex items-center justify-between text-outline font-code-sm text-code-sm pt-1"
+                    >
+                      <span>Capacity: 850 / 972</span>
+                      <span>In-Flow: +24/min</span>
+                    </div>
+                  </div>
+                  <!-- Simulated AI Assistant Advisory Dialogue -->
+                  <div
+                    class="bg-surface-container-low p-4 rounded-lg shadow-sm flex flex-col gap-3"
+                  >
+                    <div
+                      class="flex items-center gap-2 text-primary font-label-sm text-label-sm"
+                    >
+                      <span class="material-symbols-outlined text-[16px]"
+                        >smart_toy</span
+                      >
+                      <span>Ollama Llama 3.1 Advisory Worker</span>
+                    </div>
+                    <div
+                      class="bg-surface-container-high p-3 rounded font-code-sm text-code-sm text-on-surface-variant leading-relaxed"
+                    >
+                      "Heuristic check completed: Overflow of 122 registrations
+                      anticipated in Room B. Auto-reallocation triggered to
+                      North Annex Hall to prevent occupancy threshold
+                      violation."
+                    </div>
+                  </div>
+                  <!-- Simulated QR Attendance Scanner Verification Preview -->
+                  <div
+                    class="bg-surface-container-low p-4 rounded-lg shadow-sm flex items-center justify-between"
+                  >
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-secondary"
+                      >
+                        <span class="material-symbols-outlined text-[20px]"
+                          >qr_code_scanner</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-body-sm text-body-sm text-on-surface font-medium"
+                          >Gate 04 FastCheck</span
+                        >
+                        <span class="font-code-sm text-code-sm text-outline"
+                          >QR Crypt Signature Valid</span
+                        >
+                      </div>
+                    </div>
+                    <span
+                      class="font-label-sm text-label-sm text-secondary font-semibold"
+                      >2ms Auth</span
+                    >
+                  </div>
+                </div>
+                <!-- Bottom Metric Status -->
+                <div
+                  class="pt-4 flex items-center justify-between font-code-sm text-code-sm text-outline"
+                >
+                  <span>CLUSTER: 3 Worker Nodes</span>
+                  <span>POSTGRES: Read Replica Synced</span>
+                </div>
+              </div>
+            </div>
+            <!-- Transparent NDA & Enterprise Client Note -->
+            <div
+              class="w-full bg-surface-container-low/60 rounded-lg p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left shadow-sm"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 text-primary"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >shield</span
+                >
+              </div>
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                  >Client &amp; Proprietary Engineering</span
+                >
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Additional mission-critical platforms, high-throughput
+                  integration bridges, and internal messaging clusters developed
+                  at <strong class="text-on-surface">Quicktext</strong>,
+                  <strong class="text-on-surface">Creative DMS</strong>, and
+                  <strong class="text-on-surface">GrayElement</strong> are
+                  governed by enterprise confidentiality agreements (NDA) and
+                  are summarized through their technical architecture in the
+                  Experience section.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 7. EDUCATION & CERTIFICATIONS                                             -->
+        <!-- ========================================================================= -->
+        <section class="relative z-10 w-full py-24" id="education">
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Title -->
+            <div class="flex flex-col gap-2">
+              <div
+                class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+              >
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>Qualifications</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+              >
+                Education &amp; Certifications
+              </h2>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+              >
+                Formal engineering foundations reinforced with recognized cloud
+                and business credentials.
+              </p>
+            </div>
+            <!-- Layout: Education Left, Certifications Right -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Left: Academic Degrees (7 cols) -->
+              <div class="lg:col-span-6 flex flex-col gap-6">
+                <span
+                  class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                  >Academic Degrees</span
+                >
+                <!-- Degree 1 -->
+                <div
+                  class="bg-surface-container-low p-8 rounded-xl shadow-sm flex flex-col gap-4"
+                >
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="material-symbols-outlined text-secondary text-[26px]"
+                      >school</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container font-label-sm text-label-sm text-outline"
+                      >Computer Engineering</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      Engineering Degree in Computer Engineering
+                    </h3>
+                    <p
+                      class="font-body-md text-body-md text-primary font-medium"
+                    >
+                      EPI – International Multidisciplinary School
+                    </p>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    In-depth curriculum focused on distributed software design,
+                    database systems, operating systems, algorithm design, and
+                    microservices architecture.
+                  </p>
+                </div>
+                <!-- Degree 2 -->
+                <div
+                  class="bg-surface-container-low p-8 rounded-xl shadow-sm flex flex-col gap-4"
+                >
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="material-symbols-outlined text-primary text-[26px]"
+                      >history_edu</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container font-label-sm text-label-sm text-outline"
+                      >Applied Computer Science</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      Applied Degree in Computer Science
+                    </h3>
+                    <p
+                      class="font-body-md text-body-md text-primary font-medium"
+                    >
+                      Higher Institute of Technological Studies (ISET)
+                    </p>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Foundational degree emphasizing software engineering
+                    lifecycle, procedural and object-oriented programming, data
+                    structures, and computer networking.
+                  </p>
+                </div>
+              </div>
+              <!-- Right: Professional Certifications (6 cols) -->
+              <div class="lg:col-span-6 flex flex-col gap-6">
+                <span
+                  class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                  >Accreditations &amp; Certifications</span
+                >
+                <div class="space-y-4">
+                  <!-- Cert 1 -->
+                  <div
+                    class="bg-surface-container-low p-6 rounded-xl shadow-sm flex items-center justify-between gap-4"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-secondary"
+                      >
+                        <span class="material-symbols-outlined text-[24px]"
+                          >verified</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                          >Microsoft Certified: Azure Fundamentals</span
+                        >
+                        <span
+                          class="font-code-sm text-code-sm text-on-surface-variant"
+                          >Cloud Concepts, Security, Architecture &amp;
+                          Governance</span
+                        >
+                      </div>
+                    </div>
+                    <span
+                      class="hidden sm:inline material-symbols-outlined text-outline text-[20px]"
+                      >workspace_premium</span
+                    >
+                  </div>
+                  <!-- Cert 2 -->
+                  <div
+                    class="bg-surface-container-low p-6 rounded-xl shadow-sm flex items-center justify-between gap-4"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary"
+                      >
+                        <span class="material-symbols-outlined text-[24px]"
+                          >cloud_done</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                          >AWS Academy Cloud Foundations</span
+                        >
+                        <span
+                          class="font-code-sm text-code-sm text-on-surface-variant"
+                          >AWS Infrastructure, Security Models, Compute &amp;
+                          Storage</span
+                        >
+                      </div>
+                    </div>
+                    <span
+                      class="hidden sm:inline material-symbols-outlined text-outline text-[20px]"
+                      >workspace_premium</span
+                    >
+                  </div>
+                  <!-- Cert 3 -->
+                  <div
+                    class="bg-surface-container-low p-6 rounded-xl shadow-sm flex items-center justify-between gap-4"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-tertiary"
+                      >
+                        <span class="material-symbols-outlined text-[24px]"
+                          >storefront</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                          >Entrepreneurship and Small Business</span
+                        >
+                        <span
+                          class="font-code-sm text-code-sm text-on-surface-variant"
+                          >Business Operations, Value Proposition &amp;
+                          Strategic Delivery</span
+                        >
+                      </div>
+                    </div>
+                    <span
+                      class="hidden sm:inline material-symbols-outlined text-outline text-[20px]"
+                      >workspace_premium</span
+                    >
+                  </div>
+                </div>
+                <!-- Academic Credo Banner -->
+                <div
+                  class="bg-surface-container p-6 rounded-xl shadow-inner flex flex-col gap-2"
+                >
+                  <span
+                    class="font-code-sm text-code-sm text-secondary font-medium"
+                    >CONTINUOUS LEARNING INITIATIVE</span
+                  >
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Maintaining ongoing self-directed study and laboratory
+                    benchmarks in LLM orchestration, Model Context Protocol
+                    enhancements, and high-resilience distributed messaging
+                    paradigms.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================================================= -->
+        <!-- 8. CONTACT SECTION                                                       -->
+        <!-- ========================================================================= -->
+        <section
+          class="relative z-10 w-full bg-surface-container-lowest py-24"
+          id="contact"
+        >
+          <div class="w-full mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <!-- Section Header -->
+            <div class="flex flex-col gap-2">
+              <div
+                class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase tracking-widest"
+              >
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>Direct Connection</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight"
+              >
+                Let's Build Something Great Together.
+              </h2>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+              >
+                Have an interesting engineering challenge, a project idea, or an
+                opportunity to discuss? I'd be happy to connect.
+              </p>
+            </div>
+            <!-- Contact Layout: Direct Credentials & Interactive Terminal Message Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Left: Direct Coordinates & Actions (5 cols) -->
+              <div class="lg:col-span-5 flex flex-col gap-6">
+                <div
+                  class="bg-surface-container-low p-8 rounded-xl shadow-sm flex flex-col gap-6"
+                >
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-wider text-outline"
+                    >Verified Contact Details</span
+                  >
+                  <div class="flex flex-col gap-5">
+                    <!-- Name & Title -->
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0"
+                      >
+                        <span class="material-symbols-outlined text-[20px]"
+                          >badge</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                          >Ghaith Ben Ali</span
+                        >
+                        <span
+                          class="font-body-sm text-body-sm text-on-surface-variant"
+                          >Senior Software Engineer</span
+                        >
+                      </div>
+                    </div>
+                    <!-- Location -->
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-secondary flex-shrink-0"
+                      >
+                        <span class="material-symbols-outlined text-[20px]"
+                          >location_on</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                          >Monastir, Tunisia</span
+                        >
+                        <span
+                          class="font-body-sm text-body-sm text-on-surface-variant"
+                          >Central European Time (UTC+1)</span
+                        >
+                      </div>
+                    </div>
+                    <!-- Email with Copy Action -->
+                    <div
+                      class="flex items-center justify-between gap-4 p-3 rounded bg-surface-container"
+                    >
+                      <div class="flex items-center gap-3 overflow-hidden">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >email</span
+                          >
+                        </div>
+                        <div class="flex flex-col truncate">
+                          <span
+                            class="font-label-sm text-label-sm text-outline uppercase"
+                            >Email Address</span
+                          >
+                          <a
+                            class="font-body-sm text-body-sm text-on-surface hover:text-secondary truncate"
+                            href="mailto:ghaithbenali@proton.me"
+                            id="email-text"
+                            >ghaithbenali@proton.me</a
+                          >
+                        </div>
+                      </div>
+                      <button
+                        class="p-2 rounded bg-surface-container-high text-on-surface hover:text-secondary transition-colors"
+                        id="copy-email-btn"
+                        title="Copy to clipboard"
+                        type="button"
+                      >
+                        <span class="material-symbols-outlined text-[18px]"
+                          >content_copy</span
+                        >
+                      </button>
+                    </div>
+                    <!-- Phone -->
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-secondary flex-shrink-0"
+                      >
+                        <span class="material-symbols-outlined text-[20px]"
+                          >call</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface font-medium"
+                          >+216 52 080 099</span
+                        >
+                        <span
+                          class="font-body-sm text-body-sm text-on-surface-variant"
+                          >Direct Mobile / WhatsApp</span
+                        >
+                      </div>
+                    </div>
+                    <!-- LinkedIn Direct Profile Link -->
+                    <div class="pt-2">
+                      <a
+                        class="w-full flex items-center justify-between p-3.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors group"
+                        href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <div class="flex items-center gap-3">
+                          <span
+                            class="material-symbols-outlined text-secondary text-[20px]"
+                            >link</span
+                          >
+                          <span
+                            class="font-body-md text-body-md text-on-surface font-medium"
+                            >LinkedIn Network Profile</span
+                          >
+                        </div>
+                        <span
+                          class="material-symbols-outlined text-outline group-hover:text-secondary text-[18px] transition-colors"
+                          >open_in_new</span
+                        >
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <!-- Availability Configurable Notice -->
+                <div
+                  class="p-4 rounded-lg bg-surface-container-low flex items-start gap-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-secondary text-[20px] mt-0.5"
+                    >info</span
+                  >
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Available for technical consultations, high-throughput
+                    backend architecture engagements, and senior engineering
+                    leadership roles.
+                  </p>
+                </div>
+              </div>
+              <!-- Right: Functional Interactive Prototype Message Form (7 cols) -->
+              <div
+                class="lg:col-span-7 bg-surface-container-low p-8 lg:p-10 rounded-xl shadow-xl flex flex-col gap-6"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-primary text-[22px]"
+                      >send</span
+                    >
+                    <span
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                      >Transmit Direct Message</span
+                    >
+                  </div>
+                  <span class="hidden sm:inline font-code-sm text-code-sm text-outline"
+                    >PROTO://SMTP_WRAPPER</span
+                  >
+                </div>
+                <form class="space-y-4" id="portfolio-contact-form">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Name Input -->
+                    <div class="flex flex-col gap-1.5">
+                      <label
+                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+                        for="contact-name"
+                      >
+                        Your Full Name <span class="text-error">*</span>
+                      </label>
+                      <input
+                        class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
+                        id="contact-name"
+                        placeholder="e.g. Alex Vance"
+                        required=""
+                        type="text"
+                      />
+                    </div>
+                    <!-- Email Input -->
+                    <div class="flex flex-col gap-1.5">
+                      <label
+                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+                        for="contact-email"
+                      >
+                        Your Email Address <span class="text-error">*</span>
+                      </label>
+                      <input
+                        class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
+                        id="contact-email"
+                        placeholder="e.g. alex@enterprise.com"
+                        required=""
+                        type="email"
+                      />
+                    </div>
+                  </div>
+                  <!-- Subject Input -->
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+                      for="contact-subject"
+                    >
+                      Subject Matter <span class="text-error">*</span>
+                    </label>
+                    <input
+                      class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner"
+                      id="contact-subject"
+                      placeholder="Architectural Consultation / Backend Engineering Role"
+                      required=""
+                      type="text"
+                    />
+                  </div>
+                  <!-- Message Body Input -->
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"
+                      for="contact-message"
+                    >
+                      Project Scope or Message <span class="text-error">*</span>
+                    </label>
+                    <textarea
+                      class="w-full px-4 py-2.5 rounded bg-surface-container text-on-surface placeholder:text-outline-variant font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary resize-y shadow-inner"
+                      id="contact-message"
+                      placeholder="Provide a brief summary of the technical specifications, requirements, or role overview..."
+                      required=""
+                      rows="5"
+                    ></textarea>
+                  </div>
+                  <!-- Submit Button -->
+                  <div
+                    class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4"
+                  >
+                    <button
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded bg-primary-container text-on-primary-container font-body-md text-body-md font-medium hover:bg-secondary transition-all shadow-[0_0_24px_-4px_rgba(77,142,255,0.4)]"
+                      id="form-submit-btn"
+                      type="submit"
+                    >
+                      <span>Send Message</span>
+                      <span class="material-symbols-outlined text-[18px]"
+                        >forward_to_inbox</span
+                      >
+                    </button>
+                    <span class="font-code-sm text-code-sm text-outline">
+                      Encrypted • Direct dispatch
+                    </span>
+                  </div>
+                  <!-- Simulated Form Feedback Banner (Hidden by default) -->
+                  <div
+                    class="hidden p-3.5 rounded bg-surface-container-high text-secondary font-body-sm text-body-sm flex items-center gap-2 mt-4"
+                    id="form-feedback"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >check_circle</span
+                    >
+                    <span
+                      >Message prepared! Initializing direct email client
+                      link...</span
+                    >
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Client-side Micro-Interactions Script -->
+        <script>
+          (function initPortfolioInteractivity() {
+            // 1. Mobile navigation
+            const menuButton = document.getElementById("mobile-menu-button");
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (menuButton && mobileMenu) {
+              const closeMenu = () => {
+                mobileMenu.classList.add("hidden");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.innerHTML =
+                  '<span class="material-symbols-outlined text-[20px]">menu</span>';
+              };
+              menuButton.addEventListener("click", () => {
+                const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+                if (isOpen) {
+                  closeMenu();
+                } else {
+                  mobileMenu.classList.remove("hidden");
+                  menuButton.setAttribute("aria-expanded", "true");
+                  menuButton.innerHTML =
+                    '<span class="material-symbols-outlined text-[20px]">close</span>';
+                }
+              });
+              mobileMenu.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", closeMenu);
+              });
+              window.addEventListener("resize", () => {
+                if (window.innerWidth >= 1024) closeMenu();
+              });
+            }
+
+            // 2. Copy to clipboard email handler
+            const copyBtn = document.getElementById("copy-email-btn");
+            const emailText = document.getElementById("email-text");
+            if (copyBtn && emailText) {
+              copyBtn.addEventListener("click", () => {
+                const email = emailText.innerText.trim();
+                navigator.clipboard
+                  .writeText(email)
+                  .then(() => {
+                    const originalIcon = copyBtn.innerHTML;
+                    copyBtn.innerHTML =
+                      '<span class="material-symbols-outlined text-[18px] text-secondary">check</span>';
+                    setTimeout(() => {
+                      copyBtn.innerHTML = originalIcon;
+                    }, 2000);
+                  })
+                  .catch(() => {
+                    // Fallback
+                    window.location.href = "mailto:" + email;
+                  });
+              });
+            }
+
+            // 3. Interactive Contact Form Dispatch Simulation
+            const contactForm = document.getElementById(
+              "portfolio-contact-form",
+            );
+            const feedbackBanner = document.getElementById("form-feedback");
+            const submitBtn = document.getElementById("form-submit-btn");
+
+            if (contactForm && feedbackBanner && submitBtn) {
+              contactForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("contact-name").value;
+                const email = document.getElementById("contact-email").value;
+                const subject =
+                  document.getElementById("contact-subject").value;
+                const message =
+                  document.getElementById("contact-message").value;
+
+                submitBtn.disabled = true;
+                submitBtn.classList.add("opacity-70");
+                feedbackBanner.classList.remove("hidden");
+
+                // Smoothly generate direct mailto fallback link for verified user transmission
+                setTimeout(() => {
+                  const encodedSubject = encodeURIComponent(
+                    `[Portfolio Inquiry] ${subject} - from ${name}`,
+                  );
+                  const encodedBody = encodeURIComponent(
+                    `Sender: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+                  );
+                  window.location.href = `mailto:ghaithbenali@proton.me?subject=${encodedSubject}&body=${encodedBody}`;
+
+                  submitBtn.disabled = false;
+                  submitBtn.classList.remove("opacity-70");
+                  contactForm.reset();
+                }, 900);
+              });
+            }
+          })();
+        </script>
+      </div>
+    </main>
+    <footer class="w-full bg-surface-container-lowest py-space-xl">
+      <div
+        class="w-full mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-space-md"
+      >
+        <div class="flex flex-col items-center md:items-start gap-space-xs">
+          <div class="flex items-center gap-space-xs">
+            <span
+              class="inline-block w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4cd7f6]"
+            ></span
+            ><span
+              class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider"
+              >System Online • Available for Strategic Engagements</span
+            >
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            © 2026 Ghaith Ben Ali. Designed and engineered with attention to
+            detail.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter">
+          <a
+            class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            href="https://www.linkedin.com/in/ghaith-ben-ali-3724b0173/"
+            rel="noopener noreferrer"
+            target="_blank"
+            >LinkedIn</a
+          ><a
+            class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            href="#contact"
+            >Contact</a
+          ><a
+            class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            href="#architecture"
+            >Architecture</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
